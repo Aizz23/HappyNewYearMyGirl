@@ -551,13 +551,16 @@
             }
 
             .panel {
-                height: calc(100vh - 24px);
+                height: calc(100dvh - 24px);
                 min-height: 0;
+                max-height: calc(100dvh - 24px);
                 padding: 22px 20px;
-                gap: 16px;
+                gap: 14px;
                 border-radius: 20px;
-                overflow-y: auto;
+                overflow: hidden auto;
                 -webkit-overflow-scrolling: touch;
+                touch-action: pan-y;
+                overscroll-behavior-y: contain;
                 align-content: start;
             }
 
@@ -589,11 +592,11 @@
             }
 
             .feature-photo {
-                min-height: 220px;
+                min-height: 160px;
             }
 
             .mini-stack {
-                min-height: 160px;
+                min-height: 120px;
                 grid-template-columns: 1fr 1fr;
                 grid-template-rows: 1fr;
             }
