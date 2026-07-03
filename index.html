@@ -592,13 +592,19 @@
             }
 
             .feature-photo {
-                min-height: 160px;
+                min-height: 100px;
+                max-height: 120px;
             }
 
             .mini-stack {
-                min-height: 120px;
+                min-height: 0;
+                max-height: 120px;
                 grid-template-columns: 1fr 1fr;
                 grid-template-rows: 1fr;
+            }
+
+            .photo-strip {
+                grid-template-columns: 1.2fr 0.8fr;
             }
 
             .floater {
