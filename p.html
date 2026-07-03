@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aerodynamics in Flight: Concorde vs Commercial Aircraft</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --navy: #0D1B4B;
+    --blue: #1A3A8F;
+    --blue-mid: #2255CC;
+    --orange: #E87722;
+    --orange-light: #F4A140;
+    --sky: #D6E8FB;
+    --sky-light: #EEF5FD;
+    --white: #FFFFFF;
+    --gray: #F2F4F8;
+    --gray-mid: #DDE3EE;
+    --text: #1A1A2E;
+    --text-muted: #4A5070;
+    --green: #1B7A3E;
+    --green-light: #E6F5ED;
+    --yellow: #F5C518;
+    --yellow-light: #FEF9E7;
+    --red: #C0392B;
+    --red-light: #FDEDEC;
+  }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: #E8EDF5;
+    color: var(--text);
+    width: 1200px;
+    margin: 0 auto;
+  }
+
+  .poster {
+    width: 1200px;
+    background: var(--sky-light);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 60%, #1A5CB5 100%);
+    padding: 32px 48px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 20%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+  }
+  .header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+  .header-text { flex: 1; }
+  .header-eyebrow {
+    font-family: 'Barlow', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    color: var(--orange-light);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .header-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 72px;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 0.95;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+  }
+  .header-title span {
+    color: var(--orange);
+  }
+  .header-subtitle-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .vs-badge {
+    background: var(--orange);
+    color: white;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .sub-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .sub-label.orange { color: var(--orange); }
+  .header-plane {
+    position: relative;
+    z-index: 2;
+  }
+  .plane-svg { width: 320px; opacity: 0.95; }
+  .dots-pattern {
+    position: absolute;
+    top: 10px; right: 48px;
+    opacity: 0.3;
+  }
+  .tagline-bar {
+    background: var(--orange);
+    padding: 8px 48px;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    color: white;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* ─── MAIN GRID ─── */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 20px 32px;
+  }
+
+  /* ─── SECTION CARD ─── */
+  .section-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(10,30,100,0.08);
+  }
+  .section-card.full-width {
+    grid-column: 1 / -1;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 0;
+  }
+  .section-num {
+    background: var(--orange);
+    color: white;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    width: 44px;
+    height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    border-radius: 0;
+  }
+  .section-title-bg {
+    background: var(--navy);
+    flex: 1;
+    padding: 10px 18px;
+  }
+  .section-title-bg h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .section-body { padding: 18px 20px; }
+
+  /* ─── DESIGN SECTION ─── */
+  .design-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .design-col-head {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding-bottom: 8px;
+    border-bottom: 3px solid;
+    margin-bottom: 12px;
+  }
+  .design-col-head.blue { color: var(--blue); border-color: var(--blue); }
+  .design-col-head.orange { color: var(--orange); border-color: var(--orange); }
+
+  .design-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .design-icon {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 16px;
+  }
+  .icon-blue { background: var(--navy); }
+  .icon-orange { background: var(--orange); }
+
+  .design-text strong {
+    display: block;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+  .design-text p {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  /* ─── MACH & DRAG ─── */
+  .mach-drag-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .mach-side h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--blue);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .formula-box {
+    background: var(--navy);
+    color: white;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    margin-bottom: 10px;
+    line-height: 1.6;
+  }
+  .formula-box .formula {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--orange-light);
+    margin-bottom: 4px;
+  }
+  .formula-box .var-row {
+    font-size: 11px;
+    color: #BDD0F0;
+  }
+  .example-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-top: 8px;
+  }
+  .example-table th {
+    background: var(--sky);
+    padding: 5px 8px;
+    font-weight: 700;
+    color: var(--navy);
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .example-table td {
+    padding: 5px 8px;
+    border-bottom: 1px solid var(--gray-mid);
+    color: var(--text-muted);
+  }
+  .example-table tr:last-child td { border-bottom: none; }
+  .badge-mach {
+    background: var(--navy);
+    color: white;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 11px;
+  }
+  .badge-cd {
+    background: var(--orange);
+    color: white;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 11px;
+  }
+
+  .cd-visual {
+    background: var(--sky);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  .cd-arrow-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 8px 0;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .cd-bar {
+    height: 10px;
+    border-radius: 5px;
+    margin-top: 3px;
+  }
+  .cd-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .cd-compare {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .cd-item { }
+  .cd-item-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+  .cd-fill-bar {
+    height: 8px;
+    border-radius: 4px;
+    background: var(--gray-mid);
+    overflow: hidden;
+  }
+  .cd-fill-inner {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0s;
+  }
+  .key-point {
+    background: var(--sky);
+    border-left: 4px solid var(--blue);
+    padding: 8px 10px;
+    font-size: 12px;
+    color: var(--navy);
+    font-weight: 600;
+    border-radius: 0 6px 6px 0;
+    margin-top: 10px;
+  }
+
+  /* ─── DISADVANTAGES ─── */
+  .disadv-subsection {
+    margin-bottom: 14px;
+  }
+  .disadv-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+  }
+  .disadv-label-dot {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .dot-orange { background: var(--orange); color: white; }
+  .dot-blue { background: var(--blue); color: white; }
+
+  .disadv-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .disadv-mini-card {
+    background: var(--sky);
+    border-radius: 8px;
+    padding: 10px 8px;
+    text-align: center;
+    border: 1px solid var(--sky);
+  }
+  .disadv-mini-icon {
+    font-size: 20px;
+    margin-bottom: 4px;
+  }
+  .disadv-mini-text {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.3;
+  }
+  .disadv-mini-sub {
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: 2px;
+    line-height: 1.3;
+  }
+
+  .disadv-ops-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .disadv-ops-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+  .ops-dot {
+    width: 14px; height: 14px;
+    background: var(--orange);
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .ops-dot.blue-dot { background: var(--blue-mid); }
+
+  .disadv-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .disadv-col-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 8px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid var(--gray-mid);
+  }
+
+  /* ─── LIFT & THRUST ─── */
+  .lift-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+  }
+  .lift-card {
+    background: var(--sky);
+    border-radius: 8px;
+    padding: 12px;
+  }
+  .lift-card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--navy);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+  }
+  .lift-formula {
+    background: var(--navy);
+    color: var(--orange-light);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 5px;
+    text-align: center;
+    margin-bottom: 6px;
+  }
+  .lift-desc {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .engine-compare {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .engine-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    padding: 5px 8px;
+    background: white;
+    border-radius: 5px;
+  }
+  .engine-name { font-weight: 600; color: var(--navy); }
+  .engine-stat { color: var(--orange); font-weight: 700; }
+
+  /* ─── SHOCK WAVE ─── */
+  .shock-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .shock-visual {
+    background: var(--navy);
+    border-radius: 10px;
+    padding: 14px;
+    position: relative;
+    overflow: hidden;
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .shock-label-overlay {
+    position: absolute;
+    color: rgba(255,255,255,0.7);
+    font-size: 10px;
+    font-weight: 600;
+  }
+  .shock-info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .shock-item {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .shock-num {
+    background: var(--orange);
+    color: white;
+    font-weight: 800;
+    font-size: 11px;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .shock-text strong {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .shock-text p {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  /* ─── COMPARISON TABLE ─── */
+  .comp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  .comp-table thead th {
+    background: var(--navy);
+    color: white;
+    padding: 10px 12px;
+    text-align: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .comp-table thead th:first-child {
+    text-align: left;
+    border-radius: 8px 0 0 0;
+  }
+  .comp-table thead th:last-child {
+    border-radius: 0 8px 0 0;
+  }
+  .comp-table thead th.concorde-head { background: var(--blue-mid); }
+  .comp-table thead th.commercial-head { background: var(--orange); }
+  .comp-table tbody tr:nth-child(even) td { background: var(--sky); }
+  .comp-table tbody tr:nth-child(odd) td { background: white; }
+  .comp-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--gray-mid);
+    vertical-align: middle;
+  }
+  .comp-table td:first-child {
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 12px;
+  }
+  .comp-table td:not(:first-child) {
+    text-align: center;
+    color: var(--text-muted);
+  }
+  .comp-val-good {
+    color: var(--green) !important;
+    font-weight: 700;
+  }
+  .comp-val-warn {
+    color: var(--orange) !important;
+    font-weight: 700;
+  }
+
+  /* ─── HISTORY ─── */
+  .timeline {
+    display: flex;
+    gap: 0;
+    position: relative;
+    padding: 8px 0 8px;
+    overflow: visible;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 36px;
+    left: 40px;
+    right: 40px;
+    height: 3px;
+    background: var(--blue-mid);
+    z-index: 0;
+  }
+  .tl-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+  .tl-dot {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    border: 3px solid white;
+    margin-bottom: 8px;
+    margin-top: 28px;
+  }
+  .tl-dot.active { background: var(--orange); box-shadow: 0 0 0 3px var(--orange-light); }
+  .tl-dot.blue-dot-tl { background: var(--blue-mid); }
+  .tl-dot.gray-tl { background: var(--gray-mid); }
+  .tl-year {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    color: var(--navy);
+    position: absolute;
+    top: 4px;
+  }
+  .tl-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--navy);
+    text-align: center;
+    line-height: 1.3;
+    margin-top: 5px;
+  }
+  .tl-sub {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-align: center;
+    line-height: 1.3;
+    margin-top: 2px;
+  }
+
+  .future-box {
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    color: white;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-top: 12px;
+  }
+  .future-box h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--orange-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .future-box p {
+    font-size: 11px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.5;
+  }
+  .future-items {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .future-item {
+    flex: 1;
+    background: rgba(255,255,255,0.08);
+    border-radius: 6px;
+    padding: 8px 10px;
+  }
+  .future-item strong {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--orange-light);
+    margin-bottom: 3px;
+  }
+  .future-item span {
+    font-size: 10px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.4;
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    background: var(--navy);
+    padding: 18px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-tagline {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 28px;
+    color: white;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .footer-tagline span { color: var(--orange); }
+  .footer-icons {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+  }
+  .footer-icon-item {
+    text-align: center;
+  }
+  .footer-icon-circle {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 5px;
+    font-size: 20px;
+  }
+  .fc-orange { background: var(--orange); }
+  .fc-blue { background: var(--blue-mid); }
+  .fc-green { background: var(--green); }
+  .footer-icon-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.8);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .footer-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    line-height: 1.4;
+  }
+  .footer-sub strong { color: rgba(255,255,255,0.8); display: block; font-size: 12px; }
+
+  /* ─── DIVIDER ─── */
+  .section-divider {
+    height: 4px;
+    background: linear-gradient(90deg, var(--orange) 0%, var(--blue-mid) 100%);
+    margin: 0 32px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+
+  /* SVG Plane inline */
+  .plane-inline { display: block; }
+
+  /* mini separator */
+  .mini-divider {
+    height: 1px;
+    background: var(--gray-mid);
+    margin: 10px 0;
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <!-- ═══ HEADER ═══ -->
+  <div class="header">
+    <svg class="dots-pattern" width="120" height="80" viewBox="0 0 120 80">
+      <g fill="rgba(255,255,255,0.4)">
+        <circle cx="10" cy="10" r="2"/><circle cx="30" cy="10" r="2"/><circle cx="50" cy="10" r="2"/><circle cx="70" cy="10" r="2"/><circle cx="90" cy="10" r="2"/><circle cx="110" cy="10" r="2"/>
+        <circle cx="10" cy="25" r="2"/><circle cx="30" cy="25" r="2"/><circle cx="50" cy="25" r="2"/><circle cx="70" cy="25" r="2"/><circle cx="90" cy="25" r="2"/>
+        <circle cx="10" cy="40" r="2"/><circle cx="30" cy="40" r="2"/><circle cx="50" cy="40" r="2"/><circle cx="70" cy="40" r="2"/>
+        <circle cx="10" cy="55" r="2"/><circle cx="30" cy="55" r="2"/><circle cx="50" cy="55" r="2"/>
+        <circle cx="10" cy="70" r="2"/><circle cx="30" cy="70" r="2"/>
+      </g>
+    </svg>
+    <div class="header-inner">
+      <div class="header-text">
+        <div class="header-eyebrow">Physics of Flight · Comparative Aerodynamics</div>
+        <div class="header-title">Aerodynamics<br><span>In Flight</span></div>
+        <div class="header-subtitle-row">
+          <span class="sub-label">Concorde</span>
+          <div class="vs-badge">VS</div>
+          <span class="sub-label orange">Commercial Aircraft</span>
+        </div>
+      </div>
+      <div class="header-plane">
+        <!-- Concorde silhouette SVG -->
+        <svg width="340" height="160" viewBox="0 0 340 160" fill="none">
+          <!-- Body -->
+          <path d="M30 95 Q80 80 150 75 L280 70 Q320 70 335 78 Q320 86 280 88 L150 90 Q80 95 30 95Z" fill="white" opacity="0.95"/>
+          <!-- Delta wing -->
+          <path d="M80 88 L30 140 L120 90Z" fill="white" opacity="0.85"/>
+          <path d="M80 88 L30 50 L120 85Z" fill="white" opacity="0.75"/>
+          <!-- Tail fin -->
+          <path d="M240 70 L250 40 L265 70Z" fill="white" opacity="0.9"/>
+          <!-- Nose droop -->
+          <path d="M280 78 Q330 78 335 78 Q340 80 335 82 Q330 84 280 84Z" fill="#BDD0F0" opacity="0.9"/>
+          <!-- Window row -->
+          <ellipse cx="180" cy="79" rx="3" ry="2" fill="#0D1B4B" opacity="0.5"/>
+          <ellipse cx="200" cy="78" rx="3" ry="2" fill="#0D1B4B" opacity="0.5"/>
+          <ellipse cx="220" cy="77" rx="3" ry="2" fill="#0D1B4B" opacity="0.5"/>
+          <ellipse cx="240" cy="76" rx="3" ry="2" fill="#0D1B4B" opacity="0.5"/>
+          <!-- Engine -->
+          <rect x="100" y="95" width="50" height="8" rx="4" fill="#BDD0F0" opacity="0.9"/>
+          <rect x="130" y="103" width="20" height="5" rx="2" fill="#BDD0F0" opacity="0.7"/>
+          <!-- Accent line -->
+          <path d="M60 82 L300 75" stroke="#E87722" stroke-width="1.5" opacity="0.6"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="tagline-bar">
+    <span>Better Design · Better Performance · Safer Operations</span>
+    <span>FLY SMART. FLY EFFICIENT.</span>
+  </div>
+
+  <!-- ═══ MAIN GRID ═══ -->
+  <div class="main-grid">
+
+    <!-- ── 01 DESIGN ── -->
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <div class="section-title-bg"><h2>Design</h2></div>
+      </div>
+      <div class="section-body">
+        <div class="design-cols">
+          <!-- Concorde -->
+          <div>
+            <div class="design-col-head blue">Concorde</div>
+            <div class="design-item">
+              <div class="design-icon icon-blue">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 14 L9 2 L16 14 Z" fill="white" opacity="0.9"/></svg>
+              </div>
+              <div class="design-text">
+                <strong>Delta Wing</strong>
+                <p>Reduces drag at supersonic speeds. Maintains lift at high Mach numbers.</p>
+              </div>
+            </div>
+            <div class="design-item">
+              <div class="design-icon icon-blue">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="1" y="7" width="16" height="4" rx="2" fill="white" opacity="0.9"/></svg>
+              </div>
+              <div class="design-text">
+                <strong>Long, Slim Body</strong>
+                <p>Improves aerodynamics & reduces frontal area drag at cruise.</p>
+              </div>
+            </div>
+            <div class="design-item">
+              <div class="design-icon icon-blue">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 6 Q9 2 16 8" stroke="white" stroke-width="2" fill="none"/><circle cx="16" cy="8" r="2" fill="white"/></svg>
+              </div>
+              <div class="design-text">
+                <strong>Droop Nose</strong>
+                <p>Hinges down 12.5° for pilot visibility during takeoff & landing.</p>
+              </div>
+            </div>
+            <div class="design-item">
+              <div class="design-icon icon-blue">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2 L2 16 L9 12 L16 16 Z" fill="white" opacity="0.9"/></svg>
+              </div>
+              <div class="design-text">
+                <strong>Ogival Wing Profile</strong>
+                <p>Creates stable vortex lift at low speeds without leading-edge slats.</p>
+              </div>
+            </div>
+          </div>
+          <!-- Commercial -->
+          <div>
+            <div class="design-col-head orange">Commercial Aircraft</div>
+            <div class="design-item">
+              <div class="design-icon icon-orange">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M1 9 Q9 2 17 9 Q9 14 1 9Z" fill="white" opacity="0.9"/></svg>
+              </div>
+              <div class="design-text">
+                <strong>Swept Wings</strong>
+                <p>Reduce drag and improve fuel efficiency at subsonic cruise speeds.</p>
+              </div>
+            </div>
+            <div class="design-item">
+              <div class="design-icon icon-orange">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="5" width="14" height="8" rx="3" fill="white" opacity="0.9"/></svg>
+              </div>
+              <div class="design-text">
+                <strong>Wider Body</strong>
+                <p>Carries 300–500 passengers and cargo. Twin aisle layouts available.</p>
+              </div>
+            </div>
+            <div class="design-item">
+              <div class="design-icon icon-orange">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M15 3 L17 9 L15 15" stroke="white" stroke-width="2" fill="none"/></svg>
+              </div>
+              <div class="design-text">
+                <strong>Winglets</strong>
+                <p>Reduce induced drag by 3–5%, saving up to 5% fuel per flight.</p>
+              </div>
+            </div>
+            <div class="design-item">
+              <div class="design-icon icon-orange">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 12 Q5 6 9 8 Q13 10 16 4" stroke="white" stroke-width="2" fill="none"/></svg>
+              </div>
+              <div class="design-text">
+                <strong>High-Bypass Turbofans</strong>
+                <p>Very fuel-efficient engines, bypass ratio up to 12:1 on modern jets.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 03 DISADVANTAGES ── -->
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-num" style="background:var(--blue-mid)">03</div>
+        <div class="section-title-bg"><h2>Disadvantages</h2></div>
+      </div>
+      <div class="section-body">
+        <div class="disadv-two-col">
+          <!-- Concorde disadvantages -->
+          <div>
+            <div class="disadv-col-title" style="color:var(--blue-mid); border-color:var(--blue-mid)">Concorde (Supersonic)</div>
+            <div class="disadv-label">
+              <div class="disadv-label-dot dot-orange">A</div>
+              People, Safety & Environment
+            </div>
+            <div class="disadv-cards-grid" style="grid-template-columns: repeat(2, 1fr);">
+              <div class="disadv-mini-card">
+                <div class="disadv-mini-icon">💥</div>
+                <div class="disadv-mini-text">Sonic Boom</div>
+                <div class="disadv-mini-sub">Banned over land; 110+ dB shockwave</div>
+              </div>
+              <div class="disadv-mini-card">
+                <div class="disadv-mini-icon">🌡️</div>
+                <div class="disadv-mini-text">Heat Stress</div>
+                <div class="disadv-mini-sub">Fuselage reaches 127°C at Mach 2</div>
+              </div>
+              <div class="disadv-mini-card">
+                <div class="disadv-mini-icon">☢️</div>
+                <div class="disadv-mini-text">Radiation</div>
+                <div class="disadv-mini-sub">Higher cosmic radiation at 18km altitude</div>
+              </div>
+              <div class="disadv-mini-card">
+                <div class="disadv-mini-icon">🔊</div>
+                <div class="disadv-mini-text">Noise</div>
+                <div class="disadv-mini-sub">Very loud on takeoff; afterburner needed</div>
+              </div>
+            </div>
+            <div class="disadv-label" style="margin-top:8px">
+              <div class="disadv-label-dot dot-blue">B</div>
+              Operations & Costs
+            </div>
+            <div class="disadv-ops-list">
+              <div class="disadv-ops-item">
+                <div class="ops-dot"></div>
+                <span>Fuel consumption ~25 tons/hour vs ~6 tons/hr for Boeing 747</span>
+              </div>
+              <div class="disadv-ops-item">
+                <div class="ops-dot"></div>
+                <span>Only ~100 passengers — very limited capacity & profitability</span>
+              </div>
+              <div class="disadv-ops-item">
+                <div class="ops-dot"></div>
+                <span>Tickets cost up to 30× the price of regular business class</span>
+              </div>
+              <div class="disadv-ops-item">
+                <div class="ops-dot"></div>
+                <span>Requires special aluminum alloy materials — high maintenance costs</span>
+              </div>
+            </div>
+          </div>
+          <!-- Commercial disadvantages -->
+          <div>
+            <div class="disadv-col-title" style="color:var(--orange); border-color:var(--orange)">Commercial Aircraft</div>
+            <div class="disadv-label">
+              <div class="disadv-label-dot dot-orange">A</div>
+              Speed & Performance Limits
+            </div>
+            <div class="disadv-cards-grid" style="grid-template-columns: repeat(2, 1fr);">
+              <div class="disadv-mini-card">
+                <div class="disadv-mini-icon">🐢</div>
+                <div class="disadv-mini-text">Low Speed</div>
+                <div class="disadv-mini-sub">Max ~Mach 0.9 — long-haul takes 10–14 hrs</div>
+              </div>
+              <div class="disadv-mini-card">
+                <div class="disadv-mini-icon">🌊</div>
+                <div class="disadv-mini-text">Higher CD</div>
+                <div class="disadv-mini-sub">More drag at cruise than optimized supersonics</div>
+              </div>
+              <div class="disadv-mini-card">
+                <div class="disadv-mini-icon">⚡</div>
+                <div class="disadv-mini-text">Turbulence</div>
+                <div class="disadv-mini-sub">Flies through weather at lower altitude</div>
+              </div>
+              <div class="disadv-mini-card">
+                <div class="disadv-mini-icon">🔧</div>
+                <div class="disadv-mini-text">Complex MRO</div>
+                <div class="disadv-mini-sub">More moving surfaces (slats, flaps) to maintain</div>
+              </div>
+            </div>
+            <div class="disadv-label" style="margin-top:8px">
+              <div class="disadv-label-dot dot-blue">B</div>
+              Operational Impacts
+            </div>
+            <div class="disadv-ops-list">
+              <div class="disadv-ops-item">
+                <div class="ops-dot blue-dot"></div>
+                <span>Jet stream dependency adds hours to westbound transoceanic flights</span>
+              </div>
+              <div class="disadv-ops-item">
+                <div class="ops-dot blue-dot"></div>
+                <span>Wake turbulence behind wide-body jets requires 3–5 min separation</span>
+              </div>
+              <div class="disadv-ops-item">
+                <div class="ops-dot blue-dot"></div>
+                <span>High airport congestion due to large turnaround crews and gate space</span>
+              </div>
+              <div class="disadv-ops-item">
+                <div class="ops-dot blue-dot"></div>
+                <span>Winglet vibration fatigue — requires monitoring in high-cycle ops</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 02 MACH & DRAG ── -->
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-num" style="background:var(--navy)">02</div>
+        <div class="section-title-bg"><h2>Mach Number &amp; Drag Coefficient</h2></div>
+      </div>
+      <div class="section-body">
+        <div class="mach-drag-grid">
+          <!-- Mach -->
+          <div class="mach-side">
+            <h3>Mach Number (M)</h3>
+            <div class="formula-box">
+              <div class="formula">M = V ÷ a</div>
+              <div class="var-row">V = aircraft speed &nbsp;|&nbsp; a = speed of sound (~343 m/s)</div>
+              <div class="var-row" style="margin-top:4px; font-size:12px; color:white;">Indicates how air behaves around the aircraft</div>
+            </div>
+            <div class="mini-divider"></div>
+            <div style="font-size:11px; font-weight:700; color:var(--navy); margin-bottom:6px; text-transform:uppercase; letter-spacing:0.5px;">Speed Regimes</div>
+            <table class="example-table">
+              <thead><tr><th>Aircraft</th><th>Speed</th><th>Mach</th><th>Regime</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>Concorde</td>
+                  <td>2,180 km/h</td>
+                  <td><span class="badge-mach">M 2.04</span></td>
+                  <td style="color:var(--orange); font-weight:700;">Supersonic</td>
+                </tr>
+                <tr>
+                  <td>Boeing 787</td>
+                  <td>900 km/h</td>
+                  <td><span class="badge-mach">M 0.85</span></td>
+                  <td style="color:var(--blue-mid); font-weight:700;">Subsonic</td>
+                </tr>
+                <tr>
+                  <td>Fighter jet</td>
+                  <td>3,500 km/h</td>
+                  <td><span class="badge-mach">M 3.0+</span></td>
+                  <td style="color:var(--red); font-weight:700;">Hypersonic</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <!-- Drag Coefficient -->
+          <div class="mach-side">
+            <h3>Drag Coefficient (CD)</h3>
+            <div class="formula-box">
+              <div class="formula">CD = 2F<sub>D</sub> ÷ (ρv²A)</div>
+              <div class="var-row">F<sub>D</sub> = drag force &nbsp;|&nbsp; ρ = air density</div>
+              <div class="var-row">v = velocity &nbsp;|&nbsp; A = reference area</div>
+            </div>
+            <div class="mini-divider"></div>
+            <div style="font-size:11px; font-weight:700; color:var(--navy); margin-bottom:8px; text-transform:uppercase; letter-spacing:0.5px;">Comparison at Cruise</div>
+            <div class="cd-compare">
+              <div class="cd-item">
+                <div class="cd-item-head">
+                  <span style="font-weight:700; color:var(--blue-mid);">Concorde</span>
+                  <span class="badge-mach">CD ≈ 0.016</span>
+                </div>
+                <div class="cd-fill-bar">
+                  <div class="cd-fill-inner" style="width:35%; background:var(--blue-mid);"></div>
+                </div>
+                <div class="cd-label">Optimized for low wave drag at supersonic speeds</div>
+              </div>
+              <div class="cd-item">
+                <div class="cd-item-head">
+                  <span style="font-weight:700; color:var(--orange);">Boeing 787</span>
+                  <span class="badge-cd">CD ≈ 0.024</span>
+                </div>
+                <div class="cd-fill-bar">
+                  <div class="cd-fill-inner" style="width:55%; background:var(--orange);"></div>
+                </div>
+                <div class="cd-label">Optimized for fuel economy at subsonic cruise</div>
+              </div>
+              <div class="cd-item">
+                <div class="cd-item-head">
+                  <span style="font-weight:700; color:var(--text-muted);">Generic Car</span>
+                  <span class="badge-cd" style="background:var(--gray-mid); color:var(--navy);">CD ≈ 0.30</span>
+                </div>
+                <div class="cd-fill-bar">
+                  <div class="cd-fill-inner" style="width:100%; background:var(--gray-mid);"></div>
+                </div>
+                <div class="cd-label">Reference comparison — aircraft are far more streamlined</div>
+              </div>
+            </div>
+            <div class="key-point">↓ Lower CD = Less drag = More aerodynamically efficient</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 04 LIFT & THRUST ── -->
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-num" style="background:var(--green)">04</div>
+        <div class="section-title-bg"><h2>Lift, Thrust &amp; Bernoulli Principle</h2></div>
+      </div>
+      <div class="section-body">
+        <div class="lift-grid">
+          <div class="lift-card">
+            <div class="lift-card-title">Lift Formula</div>
+            <div class="lift-formula">L = ½ρv²ACL</div>
+            <div class="lift-desc">
+              <strong style="color:var(--navy);">L</strong> = Lift force &nbsp;·&nbsp; <strong style="color:var(--navy);">ρ</strong> = Air density<br>
+              <strong style="color:var(--navy);">v</strong> = Velocity &nbsp;·&nbsp; <strong style="color:var(--navy);">A</strong> = Wing area<br>
+              <strong style="color:var(--navy);">CL</strong> = Lift coefficient<br><br>
+              Concorde generates lift via powerful vortex flow over its ogival delta wing — different from conventional Bernoulli lift.
+            </div>
+          </div>
+          <div class="lift-card">
+            <div class="lift-card-title">Bernoulli Principle</div>
+            <div style="background:var(--navy); border-radius:8px; padding:10px; margin-bottom:8px; text-align:center;">
+              <svg width="160" height="60" viewBox="0 0 160 60">
+                <!-- Wing cross section -->
+                <path d="M10 30 Q50 10 100 28 Q120 30 150 30 Q120 35 100 35 Q50 50 10 30Z" fill="white" opacity="0.9"/>
+                <!-- Airflow lines top -->
+                <path d="M0 15 Q50 8 150 15" stroke="#E87722" stroke-width="1.5" fill="none" stroke-dasharray="4 2"/>
+                <path d="M0 5 Q50 0 150 5" stroke="#E87722" stroke-width="1" fill="none" stroke-dasharray="4 2" opacity="0.6"/>
+                <!-- Airflow lines bottom -->
+                <path d="M0 42 Q50 48 150 42" stroke="#4A9FDB" stroke-width="1.5" fill="none" stroke-dasharray="4 2"/>
+                <path d="M0 52 Q50 56 150 52" stroke="#4A9FDB" stroke-width="1" fill="none" stroke-dasharray="4 2" opacity="0.6"/>
+                <!-- Labels -->
+                <text x="155" y="14" font-size="7" fill="#E87722" font-weight="700">LOW P</text>
+                <text x="155" y="44" font-size="7" fill="#4A9FDB" font-weight="700">HIGH P</text>
+                <text x="75" y="33" font-size="6" fill="white" text-anchor="middle">WING</text>
+              </svg>
+            </div>
+            <div class="lift-desc">Air traveling over the curved upper wing surface moves faster → lower pressure. Higher pressure below creates upward <strong>lift force</strong>.</div>
+          </div>
+          <div class="lift-card">
+            <div class="lift-card-title">Engine Thrust</div>
+            <div class="engine-compare">
+              <div style="font-size:10px; font-weight:700; color:var(--navy); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:2px;">Concorde</div>
+              <div class="engine-row">
+                <span class="engine-name">Rolls-Royce/Snecma Olympus 593</span>
+                <span class="engine-stat">169 kN</span>
+              </div>
+              <div class="engine-row" style="font-size:10px; color:var(--text-muted); background:var(--sky); border-radius:4px; padding:3px 8px;">
+                × 4 engines with afterburner
+              </div>
+              <div style="font-size:10px; font-weight:700; color:var(--orange); text-transform:uppercase; letter-spacing:0.5px; margin-top:6px; margin-bottom:2px;">Commercial</div>
+              <div class="engine-row">
+                <span class="engine-name">GE90-115B (Boeing 777)</span>
+                <span class="engine-stat">513 kN</span>
+              </div>
+              <div class="engine-row">
+                <span class="engine-name">GEnx (Boeing 787)</span>
+                <span class="engine-stat">339 kN</span>
+              </div>
+              <div class="engine-row" style="font-size:10px; color:var(--text-muted); background:var(--sky); border-radius:4px; padding:3px 8px;">
+                High-bypass turbofan — very fuel efficient
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 05 SHOCK WAVE ── -->
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-num" style="background:var(--red)">05</div>
+        <div class="section-title-bg"><h2>Wave Drag &amp; Shock Waves</h2></div>
+      </div>
+      <div class="section-body">
+        <div class="shock-grid">
+          <div>
+            <div class="shock-visual">
+              <svg width="220" height="110" viewBox="0 0 220 110">
+                <!-- Concorde body -->
+                <path d="M20 52 Q70 44 130 42 L195 40 Q215 40 220 44 Q215 48 195 50 L130 52 Q70 56 20 52Z" fill="white" opacity="0.9"/>
+                <!-- Delta wing -->
+                <path d="M55 52 L20 90 L90 54Z" fill="white" opacity="0.7"/>
+                <path d="M55 52 L20 15 L90 50Z" fill="white" opacity="0.6"/>
+                <!-- Mach cone lines -->
+                <line x1="220" y1="44" x2="50" y2="108" stroke="#E87722" stroke-width="2.5" opacity="0.9"/>
+                <line x1="220" y1="44" x2="50" y2="0" stroke="#E87722" stroke-width="2.5" opacity="0.9"/>
+                <!-- Mach cone label -->
+                <text x="55" y="105" font-size="8" fill="#E87722" font-weight="700">MACH CONE</text>
+                <!-- Shock wave area fill -->
+                <path d="M220 44 L50 108 L50 0 Z" fill="#E87722" opacity="0.08"/>
+                <!-- Arrow showing direction -->
+                <path d="M10 54 L18 50" stroke="white" stroke-width="2" stroke-dasharray="3 2" opacity="0.7"/>
+                <text x="2" y="58" font-size="7" fill="white" opacity="0.8">→</text>
+                <!-- Mach angle indicator -->
+                <path d="M220 44 L160 44" stroke="white" stroke-width="1" stroke-dasharray="3 2" opacity="0.5"/>
+                <text x="155" y="38" font-size="7" fill="rgba(255,255,255,0.7)">μ = arcsin(1/M)</text>
+              </svg>
+            </div>
+            <div style="margin-top:8px; background:var(--sky); border-radius:6px; padding:8px 10px;">
+              <div style="font-size:11px; font-weight:700; color:var(--navy); margin-bottom:4px;">Mach Angle Formula</div>
+              <div style="font-family: monospace; font-size:13px; color:var(--blue-mid); font-weight:700;">μ = arcsin (1 / M)</div>
+              <div style="font-size:10px; color:var(--text-muted); margin-top:3px;">At Mach 2.04 → μ ≈ 29.4°</div>
+            </div>
+          </div>
+          <div class="shock-info-list">
+            <div class="shock-item">
+              <div class="shock-num">1</div>
+              <div class="shock-text">
+                <strong>What is a Shock Wave?</strong>
+                <p>When an aircraft exceeds Mach 1, it outruns its own pressure waves. These compress into a cone-shaped shockwave — the "sonic boom" heard on the ground.</p>
+              </div>
+            </div>
+            <div class="shock-item">
+              <div class="shock-num">2</div>
+              <div class="shock-text">
+                <strong>Wave Drag</strong>
+                <p>The energy lost forming shockwaves creates "wave drag" — a massive resistance force that dramatically increases fuel consumption near Mach 1 (transonic range).</p>
+              </div>
+            </div>
+            <div class="shock-item">
+              <div class="shock-num">3</div>
+              <div class="shock-text">
+                <strong>Area Rule Design</strong>
+                <p>Concorde's slender fuselage follows Whitcomb's Area Rule — cross-sectional area changes smoothly to minimize wave drag and allow efficient supersonic cruise.</p>
+              </div>
+            </div>
+            <div class="shock-item">
+              <div class="shock-num">4</div>
+              <div class="shock-text">
+                <strong>Why Commercial Jets Stay Subsonic</strong>
+                <p>At Mach 0.85, swept wings delay shockwave formation. Beyond Mach 0.9, wave drag rises sharply — making supersonic commercial flight fuel-prohibitive.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 06 COMPARISON TABLE ── -->
+    <div class="section-card full-width">
+      <div class="section-header">
+        <div class="section-num" style="background:var(--blue-mid)">06</div>
+        <div class="section-title-bg"><h2>Full Specification Comparison</h2></div>
+      </div>
+      <div class="section-body">
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th style="border-radius:8px 0 0 0; text-align:left;">Specification</th>
+              <th class="concorde-head">Concorde</th>
+              <th class="commercial-head">Boeing 787 Dreamliner</th>
+              <th class="commercial-head" style="background:var(--navy);">Airbus A380</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Max Speed</td>
+              <td class="comp-val-good">Mach 2.04 (2,180 km/h)</td>
+              <td>Mach 0.85 (903 km/h)</td>
+              <td>Mach 0.89 (945 km/h)</td>
+            </tr>
+            <tr>
+              <td>Cruising Altitude</td>
+              <td class="comp-val-good">18,000 m (59,000 ft)</td>
+              <td>13,100 m (43,000 ft)</td>
+              <td>13,100 m (43,000 ft)</td>
+            </tr>
+            <tr>
+              <td>Passenger Capacity</td>
+              <td class="comp-val-warn">~100 passengers</td>
+              <td>242–330 passengers</td>
+              <td class="comp-val-good">555–868 passengers</td>
+            </tr>
+            <tr>
+              <td>Range</td>
+              <td>7,223 km</td>
+              <td class="comp-val-good">13,620 km</td>
+              <td>15,200 km</td>
+            </tr>
+            <tr>
+              <td>Fuel Burn</td>
+              <td class="comp-val-warn">~25 tons/hour</td>
+              <td class="comp-val-good">~5.8 tons/hour</td>
+              <td>~12 tons/hour</td>
+            </tr>
+            <tr>
+              <td>Drag Coefficient (CD)</td>
+              <td class="comp-val-good">≈ 0.016 (cruise)</td>
+              <td>≈ 0.024 (cruise)</td>
+              <td>≈ 0.027 (cruise)</td>
+            </tr>
+            <tr>
+              <td>Wing Type</td>
+              <td>Ogival Delta Wing</td>
+              <td>Swept + Raked Winglets</td>
+              <td class="comp-val-good">Swept + Fence Winglets</td>
+            </tr>
+            <tr>
+              <td>Engines</td>
+              <td>4× Olympus 593 (afterburner)</td>
+              <td class="comp-val-good">2× GEnx / Trent 1000</td>
+              <td>4× GP7200 / Trent 900</td>
+            </tr>
+            <tr>
+              <td>London → New York</td>
+              <td class="comp-val-good">3 hrs 30 min</td>
+              <td>~8 hrs</td>
+              <td>~7 hrs 30 min</td>
+            </tr>
+            <tr>
+              <td>Noise Level (takeoff)</td>
+              <td class="comp-val-warn">119 EPNdB (very loud)</td>
+              <td class="comp-val-good">85–90 EPNdB</td>
+              <td>88 EPNdB</td>
+            </tr>
+            <tr>
+              <td>First Flight</td>
+              <td>1969 (retired 2003)</td>
+              <td class="comp-val-good">2009 (in service)</td>
+              <td>2005 (in service)</td>
+            </tr>
+            <tr>
+              <td>Body Material</td>
+              <td class="comp-val-warn">Aluminum alloy (heat-tolerant)</td>
+              <td class="comp-val-good">50% carbon fiber composite</td>
+              <td>Carbon fiber + aluminum</td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="display:flex; gap:12px; margin-top:12px; font-size:11px;">
+          <div style="display:flex; align-items:center; gap:5px;"><span style="color:var(--green); font-weight:800;">●</span> Best in class</div>
+          <div style="display:flex; align-items:center; gap:5px;"><span style="color:var(--orange); font-weight:800;">●</span> Notable limitation</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 07 HISTORY & FUTURE ── -->
+    <div class="section-card full-width">
+      <div class="section-header">
+        <div class="section-num" style="background:#5B3DBE">07</div>
+        <div class="section-title-bg"><h2>History, Legacy &amp; Future of Supersonic Flight</h2></div>
+      </div>
+      <div class="section-body">
+        <div style="position:relative; padding-top: 40px; margin-bottom: 12px;">
+          <div style="position:absolute; top:28px; left:0; right:0; height:3px; background:linear-gradient(90deg, var(--blue-mid), #5B3DBE); border-radius:2px;"></div>
+          <div style="display:flex; justify-content:space-between;">
+
+            <div style="display:flex; flex-direction:column; align-items:center; width:13%;">
+              <div style="font-family:'Barlow Condensed'; font-weight:800; font-size:15px; color:var(--navy); margin-bottom:4px;">1947</div>
+              <div style="width:14px; height:14px; border-radius:50%; background:var(--gray-mid); border:3px solid white; margin-bottom:6px;"></div>
+              <div style="font-size:10px; font-weight:700; color:var(--navy); text-align:center; line-height:1.3;">Chuck Yeager<br>breaks Mach 1</div>
+              <div style="font-size:9px; color:var(--text-muted); text-align:center;">Bell X-1 aircraft</div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; align-items:center; width:13%;">
+              <div style="font-family:'Barlow Condensed'; font-weight:800; font-size:15px; color:var(--navy); margin-bottom:4px;">1962</div>
+              <div style="width:14px; height:14px; border-radius:50%; background:var(--blue-mid); border:3px solid white; margin-bottom:6px;"></div>
+              <div style="font-size:10px; font-weight:700; color:var(--navy); text-align:center; line-height:1.3;">Concorde<br>program begins</div>
+              <div style="font-size:9px; color:var(--text-muted); text-align:center;">UK–France treaty</div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; align-items:center; width:13%;">
+              <div style="font-family:'Barlow Condensed'; font-weight:800; font-size:15px; color:var(--navy); margin-bottom:4px;">1969</div>
+              <div style="width:14px; height:14px; border-radius:50%; background:var(--blue-mid); border:3px solid white; margin-bottom:6px;"></div>
+              <div style="font-size:10px; font-weight:700; color:var(--navy); text-align:center; line-height:1.3;">Concorde<br>first flight</div>
+              <div style="font-size:9px; color:var(--text-muted); text-align:center;">Toulouse, France</div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; align-items:center; width:13%;">
+              <div style="font-family:'Barlow Condensed'; font-weight:800; font-size:15px; color:var(--orange); margin-bottom:4px;">1976</div>
+              <div style="width:14px; height:14px; border-radius:50%; background:var(--orange); border:3px solid white; margin-bottom:6px; box-shadow:0 0 0 3px rgba(232,119,34,0.3);"></div>
+              <div style="font-size:10px; font-weight:700; color:var(--orange); text-align:center; line-height:1.3;">Commercial<br>service begins</div>
+              <div style="font-size:9px; color:var(--text-muted); text-align:center;">London &amp; Paris → NYC</div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; align-items:center; width:13%;">
+              <div style="font-family:'Barlow Condensed'; font-weight:800; font-size:15px; color:var(--red); margin-bottom:4px;">2000</div>
+              <div style="width:14px; height:14px; border-radius:50%; background:var(--red); border:3px solid white; margin-bottom:6px;"></div>
+              <div style="font-size:10px; font-weight:700; color:var(--red); text-align:center; line-height:1.3;">AF4590<br>disaster</div>
+              <div style="font-size:9px; color:var(--text-muted); text-align:center;">Paris crash, 113 killed</div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; align-items:center; width:13%;">
+              <div style="font-family:'Barlow Condensed'; font-weight:800; font-size:15px; color:var(--navy); margin-bottom:4px;">2003</div>
+              <div style="width:14px; height:14px; border-radius:50%; background:var(--navy); border:3px solid white; margin-bottom:6px;"></div>
+              <div style="font-size:10px; font-weight:700; color:var(--navy); text-align:center; line-height:1.3;">Concorde<br>retired</div>
+              <div style="font-size:9px; color:var(--text-muted); text-align:center;">Final commercial flight</div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; align-items:center; width:13%;">
+              <div style="font-family:'Barlow Condensed'; font-weight:800; font-size:15px; color:#5B3DBE; margin-bottom:4px;">2035+</div>
+              <div style="width:14px; height:14px; border-radius:50%; background:#5B3DBE; border:3px solid white; margin-bottom:6px; box-shadow:0 0 0 3px rgba(91,61,190,0.3);"></div>
+              <div style="font-size:10px; font-weight:700; color:#5B3DBE; text-align:center; line-height:1.3;">Next-gen<br>supersonic</div>
+              <div style="font-size:9px; color:var(--text-muted); text-align:center;">Boom Overture &amp; NASA X-59</div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="future-box">
+          <h4>🚀 The Future of Supersonic Aviation</h4>
+          <div class="future-items">
+            <div class="future-item">
+              <strong>Boom Supersonic Overture</strong>
+              <span>Mach 1.7 · 65–80 passengers · 100% SAF fuel · Target commercial launch ~2029. Orders from American &amp; United Airlines.</span>
+            </div>
+            <div class="future-item">
+              <strong>NASA X-59 QueSST</strong>
+              <span>Designed to reduce sonic boom to a gentle "thump" — enabling supersonic flight over land without bans. Mach 1.4 cruise.</span>
+            </div>
+            <div class="future-item">
+              <strong>Lockheed SR-72 (concept)</strong>
+              <span>Hypersonic demonstrator targeting Mach 6+. Uses turbine-based combined cycle engine. Potential military &amp; civil application.</span>
+            </div>
+            <div class="future-item">
+              <strong>Hermeus Quarterhorse</strong>
+              <span>Mach 5 passenger jet concept aiming to fly NYC–London in 90 minutes. Turbine-ramjet hybrid propulsion under development.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end main-grid -->
+
+  <!-- ═══ FOOTER ═══ -->
+  <div class="footer">
+    <div>
+      <div class="footer-tagline">Fly Smart.<br><span>Work Safe.</span></div>
+      <div class="footer-sub" style="margin-top:8px;">
+        <strong>Better Design · Better Performance · Safer Operations</strong>
+        Aerodynamics in Flight — Concorde vs Commercial Aircraft
+      </div>
+    </div>
+    <div class="footer-icons">
+      <div class="footer-icon-item">
+        <div class="footer-icon-circle fc-orange">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="footer-icon-label">Think Safety</div>
+      </div>
+      <div class="footer-icon-item">
+        <div class="footer-icon-circle fc-blue">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="white" stroke-width="2"/><path d="M9 12l2 2 4-4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="footer-icon-label">Act Safely</div>
+      </div>
+      <div class="footer-icon-item">
+        <div class="footer-icon-circle fc-green">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M22 12h-4l-3 9L9 3l-3 9H2" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="footer-icon-label">Keep Improving</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end poster -->
+</body>
+</html>

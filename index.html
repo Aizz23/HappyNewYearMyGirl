@@ -3,888 +3,2098 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A Message For You</title>
+    <title>Miski Wrapped</title>
     <style>
+        :root {
+            --ink: #15151f;
+            --paper: #fffdf6;
+            --mint: #58d68d;
+            --blue: #4d96ff;
+            --sun: #ffd166;
+            --coral: #ff6b6b;
+            --lavender: #8e7dff;
+            --teal: #2ec4b6;
+            --cream: #fff7df;
+            --line: rgba(21, 21, 31, 0.14);
+            --shadow: 0 24px 70px rgba(21, 21, 31, 0.18);
+        }
+
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #1a1a2e 100%);
-            color: #eaeaea;
             min-height: 100vh;
-            overflow-x: hidden;
-            position: relative;
+            overflow: hidden;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background:
+                linear-gradient(120deg, rgba(255, 209, 102, 0.32), transparent 34%),
+                linear-gradient(240deg, rgba(77, 150, 255, 0.28), transparent 36%),
+                var(--paper);
+            color: var(--ink);
         }
 
-        /* Romantic background decorations */
-        .bg-decoration {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
+        button,
+        input {
+            font: inherit;
+        }
+
+        button {
+            border: 0;
+            cursor: pointer;
+        }
+
+        .stage {
+            min-height: 100vh;
+            position: relative;
+            isolation: isolate;
             overflow: hidden;
         }
 
-        .star {
+        .ribbons,
+        .floaters,
+        .grain {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .grain {
+            z-index: 0;
+            opacity: 0.22;
+            background-image:
+                linear-gradient(rgba(21, 21, 31, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(21, 21, 31, 0.05) 1px, transparent 1px);
+            background-size: 38px 38px;
+            mask-image: linear-gradient(to bottom, transparent, black 14%, black 86%, transparent);
+        }
+
+        .ribbon {
             position: absolute;
-            width: 3px;
-            height: 3px;
-            background: #fff;
-            border-radius: 50%;
-            animation: twinkle 3s infinite;
+            width: 180vw;
+            height: 110px;
+            left: -40vw;
+            border: 1px solid rgba(21, 21, 31, 0.08);
+            animation: ribbonDrift 18s linear infinite;
         }
 
-        @keyframes twinkle {
-            0%, 100% { opacity: 0.3; transform: scale(1); }
-            50% { opacity: 1; transform: scale(1.2); }
+        .ribbon.one {
+            top: 10%;
+            background: var(--sun);
+            transform: rotate(-10deg);
         }
 
-        .floating-heart {
+        .ribbon.two {
+            top: 42%;
+            background: var(--teal);
+            transform: rotate(8deg);
+            animation-duration: 22s;
+            animation-direction: reverse;
+        }
+
+        .ribbon.three {
+            top: 72%;
+            background: var(--lavender);
+            transform: rotate(-5deg);
+            animation-duration: 24s;
+        }
+
+        @keyframes ribbonDrift {
+            0% { translate: -8% 0; }
+            50% { translate: 8% 0; }
+            100% { translate: -8% 0; }
+        }
+
+        .floater {
             position: absolute;
-            font-size: 20px;
-            opacity: 0.15;
-            animation: floatHeart 15s infinite linear;
+            width: 148px;
+            aspect-ratio: 9 / 16;
+            border-radius: 18px;
+            border: 2px solid rgba(21, 21, 31, 0.14);
+            background: var(--paper);
+            box-shadow: 0 16px 30px rgba(21, 21, 31, 0.12);
+            overflow: hidden;
+            animation: floatCard 12s ease-in-out infinite;
         }
 
-        @keyframes floatHeart {
-            0% {
-                transform: translateY(100vh) rotate(0deg);
-                opacity: 0;
-            }
-            10% {
-                opacity: 0.15;
-            }
-            90% {
-                opacity: 0.15;
-            }
-            100% {
-                transform: translateY(-100px) rotate(360deg);
-                opacity: 0;
-            }
+        .floater img,
+        .floater video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: saturate(1.08);
         }
 
-        .glow-orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(60px);
-            opacity: 0.3;
-            animation: glowPulse 8s infinite ease-in-out;
-        }
+        .floater:nth-child(1) { top: 8%; left: 5%; rotate: -8deg; animation-delay: -2s; }
+        .floater:nth-child(2) { top: 16%; right: 7%; rotate: 9deg; animation-delay: -5s; }
+        .floater:nth-child(3) { bottom: 13%; left: 9%; rotate: 7deg; animation-delay: -8s; }
+        .floater:nth-child(4) { bottom: 9%; right: 10%; rotate: -10deg; animation-delay: -4s; }
 
-        @keyframes glowPulse {
-            0%, 100% { opacity: 0.2; transform: scale(1); }
-            50% { opacity: 0.4; transform: scale(1.1); }
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-18px) rotate(4deg); }
         }
 
         .screen {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 40px 20px;
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            display: grid;
+            place-items: center;
+            padding: 28px;
             opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
-            display: none;
+            visibility: hidden;
+            transform: translateY(48px) scale(0.94);
+            transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+                        visibility 0ms 520ms;
+        }
+
+        .screen.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+            transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+                        visibility 0ms;
+        }
+
+        /* Exit animation — card floats up and away */
+        .screen.is-leaving {
+            opacity: 0;
+            visibility: visible;
+            transform: translateY(-28px) scale(1.02);
+            transition: opacity 360ms cubic-bezier(0.55, 0, 1, 0.45),
+                        transform 360ms cubic-bezier(0.55, 0, 1, 0.45);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .panel {
+            width: min(960px, 100%);
+            min-height: min(680px, calc(100vh - 56px));
+            display: grid;
+            align-content: center;
+            gap: 26px;
+            position: relative;
+            padding: clamp(28px, 5vw, 64px);
+            border: 2px solid var(--ink);
+            border-radius: 28px;
+            background:
+                linear-gradient(135deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.7)),
+                var(--cream);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .panel::before {
+            content: "";
+            position: absolute;
+            inset: 18px;
+            border: 1px dashed rgba(21, 21, 31, 0.18);
+            border-radius: 20px;
+            pointer-events: none;
+        }
+
+        .panel.compact {
+            min-height: auto;
+            max-width: 780px;
+        }
+
+        .kicker {
+            width: fit-content;
+            position: relative;
+            z-index: 1;
+            padding: 8px 14px;
+            border: 1px solid var(--ink);
+            border-radius: 999px;
+            background: var(--mint);
+            font-size: 0.78rem;
+            font-weight: 850;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1,
+        h2 {
+            position: relative;
+            z-index: 1;
+            max-width: 820px;
+            line-height: 0.95;
+            letter-spacing: 0;
+        }
+
+        h1 {
+            font-size: clamp(3.2rem, 11vw, 8rem);
+            font-weight: 950;
+        }
+
+        h2 {
+            font-size: clamp(2.4rem, 7vw, 5.6rem);
+            font-weight: 950;
+        }
+
+        .copy {
+            position: relative;
+            z-index: 1;
+            max-width: 660px;
+            color: rgba(21, 21, 31, 0.74);
+            font-size: clamp(1rem, 2vw, 1.24rem);
+            line-height: 1.7;
+            font-weight: 520;
+        }
+
+        .big-copy {
+            font-size: clamp(1.18rem, 2.4vw, 1.55rem);
+            color: rgba(21, 21, 31, 0.78);
+        }
+
+        .actions {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .button {
+            min-height: 54px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 0 22px;
+            border: 2px solid var(--ink);
+            border-radius: 999px;
+            background: var(--ink);
+            color: white;
+            box-shadow: 6px 6px 0 rgba(21, 21, 31, 0.18);
+            font-weight: 860;
+            text-decoration: none;
+            transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+        }
+
+        .button:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 10px 10px 0 rgba(21, 21, 31, 0.16);
+        }
+
+        .button.secondary {
+            background: var(--paper);
+            color: var(--ink);
+        }
+
+        .button.whatsapp {
+            background: #18c36b;
+            color: #082615;
+        }
+
+        .progress {
+            position: fixed;
+            z-index: 4;
+            left: 50%;
+            bottom: 22px;
+            width: min(520px, calc(100vw - 44px));
+            height: 12px;
+            transform: translateX(-50%);
+            border: 2px solid var(--ink);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.72);
+            overflow: hidden;
+            box-shadow: 0 10px 24px rgba(21, 21, 31, 0.12);
+        }
+
+        .progress span {
+            display: block;
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--coral), var(--sun), var(--mint), var(--blue));
+            transition: width 420ms ease;
+        }
+
+        .question-layout {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            gap: 26px;
+        }
+
+        .question-number {
+            color: rgba(21, 21, 31, 0.58);
+            font-weight: 850;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+        }
+
+        .choices {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .choice {
+            min-height: 92px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 18px;
+            border: 2px solid var(--ink);
+            border-radius: 20px;
+            background: var(--paper);
+            color: var(--ink);
+            text-align: left;
+            font-size: clamp(1rem, 2vw, 1.18rem);
+            font-weight: 850;
+            box-shadow: 5px 5px 0 rgba(21, 21, 31, 0.12);
+            transition: transform 180ms ease, box-shadow 180ms ease;
+        }
+
+        .choice:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 9px 9px 0 rgba(21, 21, 31, 0.11);
+        }
+
+        .choice:nth-child(1) { background: #e7fff1; }
+        .choice:nth-child(2) { background: #e8f2ff; }
+        .choice:nth-child(3) { background: #fff4cf; }
+        .choice:nth-child(4) { background: #f0edff; }
+
+        .wrapped-grid {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .stat-card {
+            min-height: 210px;
+            display: grid;
+            align-content: space-between;
+            gap: 18px;
+            padding: 22px;
+            border: 2px solid var(--ink);
+            border-radius: 22px;
+            color: var(--ink);
+            box-shadow: 7px 7px 0 rgba(21, 21, 31, 0.16);
+            animation: cardPop 600ms ease both;
+        }
+
+        .stat-card:nth-child(1) { background: var(--mint); animation-delay: 80ms; }
+        .stat-card:nth-child(2) { background: var(--sun); animation-delay: 180ms; }
+        .stat-card:nth-child(3) { background: #cce2ff; animation-delay: 280ms; }
+
+        @keyframes cardPop {
+            from {
+                opacity: 0;
+                transform: translateY(24px) rotate(-2deg);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) rotate(0);
+            }
+        }
+
+        .stat-label {
+            font-size: 0.76rem;
+            font-weight: 900;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            opacity: 0.75;
+        }
+
+        .stat-value {
+            font-size: clamp(1.6rem, 4vw, 2.8rem);
+            line-height: 1;
+            font-weight: 950;
+        }
+
+        .photo-strip {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 18px;
+            align-items: stretch;
+        }
+
+        .feature-photo,
+        .mini-stack {
+            border: 2px solid var(--ink);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 8px 8px 0 rgba(21, 21, 31, 0.15);
+            background: var(--paper);
+        }
+
+        .feature-photo {
+            min-height: 340px;
+        }
+
+        .feature-photo img,
+        .mini-stack img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .mini-stack {
+            display: grid;
+            grid-template-rows: 1fr 1fr;
+            gap: 0;
+        }
+
+        .record {
+            position: relative;
+            z-index: 1;
+            width: min(360px, 76vw);
+            aspect-ratio: 1;
+            display: grid;
+            place-items: center;
+            margin-inline: auto;
+            border: 2px solid var(--ink);
+            border-radius: 50%;
+            background:
+                radial-gradient(circle at center, var(--paper) 0 13%, var(--ink) 13.5% 16%, transparent 16.5%),
+                repeating-radial-gradient(circle, #252535 0 5px, #15151f 6px 12px);
+            box-shadow: var(--shadow);
+            animation: spin 9s linear infinite;
+        }
+
+        .record-label {
+            width: 42%;
+            aspect-ratio: 1;
+            display: grid;
+            place-items: center;
+            border: 2px solid var(--ink);
+            border-radius: 50%;
+            background: conic-gradient(from 120deg, var(--sun), var(--mint), var(--blue), var(--coral), var(--sun));
+            color: var(--ink);
             text-align: center;
+            font-size: clamp(0.8rem, 2vw, 1rem);
+            font-weight: 950;
+            animation: spin 9s linear infinite reverse;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .ticker {
+            position: fixed;
+            z-index: 3;
+            left: 0;
+            right: 0;
+            top: 0;
+            display: flex;
+            gap: 20px;
+            padding: 10px 0;
+            border-bottom: 2px solid var(--ink);
+            background: var(--ink);
+            color: white;
+            overflow: hidden;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .ticker span {
+            min-width: max-content;
+            animation: marquee 24s linear infinite;
+        }
+
+        @keyframes marquee {
+            from { transform: translateX(0); }
+            to { transform: translateX(calc(-100% - 20px)); }
+        }
+
+        .final-question {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            gap: 20px;
+        }
+
+        .soft-note {
+            position: relative;
+            z-index: 1;
+            padding: 22px;
+            border: 2px solid var(--ink);
+            border-radius: 22px;
+            background: #e7fff1;
+            color: rgba(21, 21, 31, 0.82);
+            font-size: clamp(1.05rem, 2vw, 1.3rem);
+            line-height: 1.7;
+            box-shadow: 7px 7px 0 rgba(21, 21, 31, 0.12);
+        }
+
+        .hide {
+            display: none;
+        }
+
+        @media (max-width: 780px) {
+            body {
+                overflow: hidden;
+            }
+
+            .screen {
+                padding: 18px;
+            }
+
+            .panel {
+                min-height: calc(100vh - 36px);
+                padding: 28px;
+                border-radius: 22px;
+            }
+
+            .panel::before {
+                inset: 12px;
+                border-radius: 16px;
+            }
+
+            .choices,
+            .wrapped-grid,
+            .photo-strip {
+                grid-template-columns: 1fr;
+            }
+
+            .choice {
+                min-height: 74px;
+            }
+
+            .feature-photo {
+                min-height: 250px;
+            }
+
+            .mini-stack {
+                min-height: 180px;
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: 1fr;
+            }
+
+            .floater {
+                width: 100px;
+                border-radius: 14px;
+            }
+
+            .floater:nth-child(1),
+            .floater:nth-child(3) {
+                left: -18px;
+            }
+
+            .floater:nth-child(2),
+            .floater:nth-child(4) {
+                right: -18px;
+            }
+
+            .ticker {
+                font-size: 0.78rem;
+            }
+        }
+
+        /* ── Stats screens ── */
+        .s-panel { align-content: start; }
+
+        /* Coloured panel skins — override .panel's white gradient */
+        .s-panel.s-yellow  { background: #ffe89a; }
+        .s-panel.s-teal    { background: #bdf5e2; }
+        .s-panel.s-coral   { background: #ffd4d4; }
+        .s-panel.s-lavender { background: #e8e2ff; }
+        .s-panel.s-night {
+            background: #14142a;
+            color: #eeeaff;
+            border-color: rgba(238, 234, 255, 0.18);
+        }
+        .s-panel.s-night::before { border-color: rgba(238, 234, 255, 0.1); }
+        .s-panel.s-night .kicker {
+            background: #7b6df0;
+            color: #fff;
+            border-color: transparent;
+        }
+        .s-panel.s-night .button { background: #eeeaff; color: #14142a; border-color: #eeeaff; }
+
+        /* Hero number */
+        .s-hero {
             position: relative;
             z-index: 1;
         }
 
-        .screen.active {
-            display: flex;
-            opacity: 1;
-            transform: translateY(0);
+        .s-num {
+            display: block;
+            font-size: clamp(5.5rem, 19vw, 11rem);
+            font-weight: 950;
+            line-height: 0.88;
+            letter-spacing: -0.05em;
         }
 
-        .screen.fade-out {
-            opacity: 0;
-            transform: translateY(-30px);
+        .s-unit {
+            display: block;
+            margin-top: 10px;
+            font-size: clamp(1rem, 2.5vw, 1.55rem);
+            font-weight: 600;
+            opacity: 0.48;
+            letter-spacing: -0.01em;
         }
 
-        /* Opening Screen */
-        #opening {
-            cursor: pointer;
-        }
-
-        #opening h1 {
-            font-size: 2.5rem;
-            font-weight: 300;
-            margin-bottom: 20px;
-            letter-spacing: 1px;
-        }
-
-        #opening .subtext {
-            font-size: 1rem;
-            color: #888;
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 0.5; }
-            50% { opacity: 1; }
-        }
-
-        /* Memory Section */
-        #memories {
-            padding: 40px 20px;
-            overflow: hidden;
-        }
-
-        #memories h2 {
-            font-size: 1.8rem;
-            font-weight: 300;
-            margin-bottom: 40px;
-            color: #888;
-        }
-
-        #memories .carousel-wrapper {
-            width: 100%;
-            max-width: 900px;
-            overflow: hidden;
+        .s-sub {
             position: relative;
+            z-index: 1;
+            font-size: clamp(1.1rem, 2.6vw, 1.6rem);
+            font-weight: 750;
+            letter-spacing: -0.02em;
+            opacity: 0.46;
         }
 
-        #memories .carousel-container {
+        /* Pill row */
+        .s-pills {
+            position: relative;
+            z-index: 1;
             display: flex;
-            transition: transform 0.8s ease;
-            gap: 0;
-        }
-
-        #memories .memory-page {
-            min-width: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            gap: 20px;
             flex-wrap: wrap;
-            padding: 20px 0;
+            gap: 10px;
         }
 
-        #memories .photo-card {
+        .s-pill {
+            flex: 1;
+            min-width: 110px;
+            padding: 14px 18px;
+            border: 2px solid rgba(21, 21, 31, 0.16);
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.46);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .s-pill.p-green  { background: rgba(88, 214, 141, 0.3); }
+        .s-pill.p-blue   { background: rgba(77, 150, 255, 0.22); }
+        .s-pill.p-night  { background: rgba(238, 234, 255, 0.1); border-color: rgba(238, 234, 255, 0.18); }
+
+        .s-pill-label {
+            font-size: 0.64rem;
+            font-weight: 900;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            opacity: 0.52;
+        }
+
+        .s-pill-val {
+            font-size: clamp(1rem, 2.2vw, 1.45rem);
+            font-weight: 950;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        .s-caption {
+            position: relative;
+            z-index: 1;
+            font-size: clamp(0.95rem, 1.75vw, 1.12rem);
+            font-weight: 580;
+            opacity: 0.64;
+            line-height: 1.6;
+        }
+
+        /* VS layout */
+        .s-vs {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr 32px 1fr;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .s-vs-sep {
+            font-size: 1.1rem;
+            font-weight: 900;
+            opacity: 0.28;
+            text-align: center;
+            letter-spacing: 0.04em;
+        }
+
+        .s-vs-card {
             display: flex;
             flex-direction: column;
             align-items: center;
-            opacity: 0;
-            transform: translateY(30px) scale(0.9);
-            transition: opacity 1s ease, transform 1s ease;
-        }
-
-        #memories .photo-card.show {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
-
-        #memories .photo-container {
-            width: 200px;
-            height: 200px;
-            background: linear-gradient(135deg, #2d2d44 0%, #1a1a2e 100%);
-            border-radius: 12px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-            border: 1px solid rgba(255, 182, 193, 0.3);
-            box-shadow: 0 4px 20px rgba(255, 105, 180, 0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        #memories .photo-container:hover {
-            transform: scale(1.05);
-            box-shadow: 0 8px 30px rgba(255, 105, 180, 0.2);
-        }
-
-        #memories .photo-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        #memories .photo-container video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        #memories .photo-card.show .photo-container {
-            animation: floatAround 20s ease-in-out infinite;
-        }
-
-        @keyframes floatAround {
-            0%, 100% {
-                transform: translate(0, 0) rotate(0deg);
-            }
-            25% {
-                transform: translate(5px, -8px) rotate(1deg);
-            }
-            50% {
-                transform: translate(-3px, 5px) rotate(-1deg);
-            }
-            75% {
-                transform: translate(-6px, -3px) rotate(0.5deg);
-            }
-        }
-
-        #memories .photo-placeholder {
-            color: #666;
-            font-size: 0.8rem;
-        }
-
-        #memories .caption {
-            font-size: 0.95rem;
-            color: #ccc;
-            margin-top: 12px;
-            font-style: italic;
-            max-width: 180px;
-            line-height: 1.5;
+            gap: 5px;
+            padding: 20px 14px;
+            border: 2px solid rgba(21, 21, 31, 0.14);
+            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.38);
             text-align: center;
         }
 
-        #memories .page-counter {
-            font-size: 0.85rem;
-            color: #666;
-            margin-top: 30px;
+        .s-vs-card.winner {
+            background: rgba(255, 255, 255, 0.82);
+            border-color: var(--ink);
+            box-shadow: 7px 7px 0 rgba(21, 21, 31, 0.14);
         }
 
-        #memories .navigation {
-            display: flex;
-            gap: 10px;
-            margin-top: 20px;
+        .s-vs-name {
+            font-size: 0.68rem;
+            font-weight: 900;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            opacity: 0.5;
         }
 
-        #memories .nav-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #444;
-            cursor: pointer;
-            transition: all 0.3s ease;
+        .s-vs-num {
+            font-size: clamp(2.5rem, 7.5vw, 5rem);
+            font-weight: 950;
+            letter-spacing: -0.04em;
+            line-height: 0.92;
         }
 
-        #memories .nav-dot.active {
-            background: #ff6b9d;
-            width: 24px;
-            border-radius: 4px;
-        }
-
-        /* Buttons */
-        .btn {
-            background: transparent;
-            border: 1px solid #eaeaea;
-            color: #eaeaea;
-            padding: 12px 32px;
-            font-size: 1rem;
-            border-radius: 30px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            margin-top: 10px;
-        }
-
-        .btn:hover {
-            background: #eaeaea;
-            color: #1a1a2e;
-        }
-
-        /* Emotion Section */
-        #emotions h2 {
-            font-size: 1.8rem;
-            font-weight: 300;
-            margin-bottom: 50px;
-            color: #888;
-        }
-
-        #emotions .words-container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 20px;
-            max-width: 400px;
-        }
-
-        #emotions .emotion-word {
-            font-size: 2.2rem;
+        .s-vs-sub {
+            font-size: 0.8rem;
             font-weight: 600;
-            opacity: 0;
-            transform: scale(0.8);
-            transition: all 0.6s ease;
+            opacity: 0.56;
         }
 
-        #emotions .emotion-word.visible {
-            opacity: 1;
-            transform: scale(1);
+        /* Stat detail rows */
+        .s-rows {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            gap: 8px;
         }
 
-        #emotions .emotion-word:nth-child(1) { color: #ff6b6b; }
-        #emotions .emotion-word:nth-child(2) { color: #ffd93d; }
-        #emotions .emotion-word:nth-child(3) { color: #6bcb77; }
-        #emotions .emotion-word:nth-child(4) { color: #4d96ff; }
-
-        /* Message Section */
-        #message h2 {
-            font-size: 1.8rem;
-            font-weight: 300;
-            margin-bottom: 40px;
-            color: #888;
+        .s-row {
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 16px;
+            border: 2px solid rgba(21, 21, 31, 0.1);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.42);
+            font-size: clamp(0.8rem, 1.4vw, 0.92rem);
         }
 
-        #message .message-text {
-            font-size: 1.3rem;
-            line-height: 1.8;
-            max-width: 500px;
-            color: #ddd;
+        .s-row-cat { font-weight: 580; opacity: 0.66; }
+
+        .s-val {
+            min-width: 82px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            text-align: center;
+            font-size: 0.84rem;
+            font-weight: 900;
+            white-space: nowrap;
         }
 
-        #message .cursor {
-            display: inline-block;
-            width: 2px;
-            height: 1.3rem;
-            background: #eaeaea;
-            margin-left: 2px;
-            animation: blink 1s infinite;
+        .s-val.vf { background: rgba(77, 150, 255, 0.28); }
+        .s-val.vm { background: rgba(255, 107, 107, 0.28); }
+
+        /* Word chips */
+        .s-words {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            gap: 18px;
         }
 
-        @keyframes blink {
-            0%, 50% { opacity: 1; }
-            51%, 100% { opacity: 0; }
+        .s-word-person { display: grid; gap: 9px; }
+
+        .s-word-who {
+            font-size: 0.66rem;
+            font-weight: 900;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            opacity: 0.5;
         }
 
-        /* New Year Section */
-        #newyear h2 {
-            font-size: 1.8rem;
-            font-weight: 300;
-            margin-bottom: 50px;
-            color: #888;
+        .s-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+
+        .s-chip {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 5px;
+            padding: 8px 15px;
+            border: 2px solid rgba(21, 21, 31, 0.22);
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+            background: rgba(255, 255, 255, 0.5);
+            line-height: 1;
         }
 
-        #newyear .wishes-container {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
+        .s-chip-n {
+            font-size: 0.65rem;
+            font-weight: 900;
+            opacity: 0.42;
         }
 
-        #newyear .wish {
-            font-size: 1.4rem;
-            opacity: 0;
-            transform: translateY(20px);
-            transition: all 0.8s ease;
+        .s-chip.star {
+            background: var(--sun);
+            border-color: var(--ink);
+            font-size: clamp(1rem, 1.8vw, 1.15rem);
+            box-shadow: 4px 4px 0 rgba(21, 21, 31, 0.14);
         }
 
-        #newyear .wish.visible {
-            opacity: 1;
-            transform: translateY(0);
+        /* Fact cards 2×2 */
+        .s-facts {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
         }
 
-        /* Confetti */
-        .confetti {
+        .s-fact {
+            padding: 16px 18px;
+            border: 2px solid rgba(21, 21, 31, 0.13);
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.52);
+            font-size: clamp(0.82rem, 1.35vw, 0.94rem);
+            line-height: 1.62;
+        }
+
+        @media (max-width: 780px) {
+            .s-num { font-size: clamp(3.8rem, 23vw, 9rem); }
+            .s-facts { grid-template-columns: 1fr; }
+            .s-vs { gap: 8px; }
+            .s-vs-card { padding: 14px 10px; }
+            .s-vs-num { font-size: clamp(2rem, 9vw, 4rem); }
+        }
+
+        /* ── Stats entry animations ── */
+        @keyframes s-rise {
+            from { opacity: 0; transform: translateY(34px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes s-pop {
+            0%   { opacity: 0; transform: scale(0.8) translateY(22px); }
+            65%  { opacity: 1; transform: scale(1.05) translateY(-3px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        @keyframes s-blur-rise {
+            from { opacity: 0; transform: translateY(48px) scale(0.88); filter: blur(16px); }
+            to   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+        }
+
+        /* Kicker */
+        .screen.active .s-panel .kicker {
+            animation: s-rise 440ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+        }
+        /* Hero number block */
+        .screen.active .s-panel .s-hero {
+            animation: s-blur-rise 680ms cubic-bezier(0.22, 1, 0.36, 1) 220ms both;
+        }
+        /* h2 (stats-romantis) */
+        .screen.active .s-panel h2 {
+            animation: s-blur-rise 620ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
+        }
+        /* Subtext */
+        .screen.active .s-panel .s-sub {
+            animation: s-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 360ms both;
+        }
+        /* Pills — staggered */
+        .screen.active .s-panel .s-pill:nth-child(1) {
+            animation: s-pop 540ms cubic-bezier(0.34, 1.56, 0.64, 1) 340ms both;
+        }
+        .screen.active .s-panel .s-pill:nth-child(2) {
+            animation: s-pop 540ms cubic-bezier(0.34, 1.56, 0.64, 1) 430ms both;
+        }
+        .screen.active .s-panel .s-pill:nth-child(3) {
+            animation: s-pop 540ms cubic-bezier(0.34, 1.56, 0.64, 1) 520ms both;
+        }
+        /* VS cards */
+        .screen.active .s-panel .s-vs-card:first-child {
+            animation: s-pop 580ms cubic-bezier(0.34, 1.56, 0.64, 1) 320ms both;
+        }
+        .screen.active .s-panel .s-vs-sep {
+            animation: s-rise 280ms ease 500ms both;
+        }
+        .screen.active .s-panel .s-vs-card:last-child {
+            animation: s-pop 580ms cubic-bezier(0.34, 1.56, 0.64, 1) 450ms both;
+        }
+        /* Stat detail rows */
+        .screen.active .s-panel .s-row:nth-child(1) {
+            animation: s-rise 360ms cubic-bezier(0.22, 1, 0.36, 1) 460ms both;
+        }
+        .screen.active .s-panel .s-row:nth-child(2) {
+            animation: s-rise 360ms cubic-bezier(0.22, 1, 0.36, 1) 545ms both;
+        }
+        .screen.active .s-panel .s-row:nth-child(3) {
+            animation: s-rise 360ms cubic-bezier(0.22, 1, 0.36, 1) 630ms both;
+        }
+        /* Word person rows */
+        .screen.active .s-panel .s-word-person:nth-child(1) {
+            animation: s-rise 440ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both;
+        }
+        .screen.active .s-panel .s-word-person:nth-child(2) {
+            animation: s-rise 440ms cubic-bezier(0.22, 1, 0.36, 1) 430ms both;
+        }
+        /* Fact cards 2×2 */
+        .screen.active .s-panel .s-fact:nth-child(1) {
+            animation: s-pop 480ms cubic-bezier(0.34, 1.56, 0.64, 1) 490ms both;
+        }
+        .screen.active .s-panel .s-fact:nth-child(2) {
+            animation: s-pop 480ms cubic-bezier(0.34, 1.56, 0.64, 1) 575ms both;
+        }
+        .screen.active .s-panel .s-fact:nth-child(3) {
+            animation: s-pop 480ms cubic-bezier(0.34, 1.56, 0.64, 1) 660ms both;
+        }
+        .screen.active .s-panel .s-fact:nth-child(4) {
+            animation: s-pop 480ms cubic-bezier(0.34, 1.56, 0.64, 1) 745ms both;
+        }
+        /* Caption */
+        .screen.active .s-panel .s-caption {
+            animation: s-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 580ms both;
+        }
+        /* CTA button */
+        .screen.active .s-panel .actions {
+            animation: s-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 700ms both;
+        }
+        /* ── /Stats screens ── */
+
+        /* ── Cloud intro ── */
+        #ci-intro {
             position: fixed;
-            width: 10px;
-            height: 10px;
-            top: -10px;
+            inset: 0;
+            z-index: 9999;
+            background: url('awan.png') center / cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 1.3s ease;
+        }
+
+        #ci-intro.fade-out {
             opacity: 0;
             pointer-events: none;
         }
 
-        .confetti.active {
-            animation: fall 3s ease-out forwards;
+        .ci-play-phase {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            text-align: center;
+            transition: opacity 600ms ease;
         }
 
-        @keyframes fall {
-            0% {
-                opacity: 1;
-                top: -10px;
-                transform: translateX(0) rotate(0deg);
-            }
-            100% {
-                opacity: 0;
-                top: 100vh;
-                transform: translateX(100px) rotate(720deg);
-            }
+        .ci-play-phase.hidden {
+            opacity: 0;
+            pointer-events: none;
         }
 
-        /* Closing Section */
-        #closing h1 {
-            font-size: 2.2rem;
-            font-weight: 300;
-            margin-bottom: 15px;
+        .ci-eyebrow {
+            font-size: clamp(0.8rem, 1.8vw, 1rem);
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.9);
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            text-shadow: 0 1px 14px rgba(0, 50, 140, 0.55);
         }
 
-        #closing .subtext {
-            font-size: 1.5rem;
-            color: #ffd93d;
-            margin-bottom: 40px;
+        #ci-play-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            padding: 20px 50px;
+            border: 2.5px solid rgba(255, 255, 255, 0.82);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+            font-weight: 900;
+            letter-spacing: 0.01em;
+            cursor: pointer;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 10px 44px rgba(0, 40, 120, 0.28),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+            transition: transform 220ms ease, background 220ms ease, box-shadow 220ms ease;
+            font-family: inherit;
+        }
+
+        #ci-play-btn:hover {
+            background: rgba(255, 255, 255, 0.34);
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 20px 56px rgba(0, 40, 120, 0.34),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+        }
+
+        #ci-play-btn:active { transform: scale(0.97); }
+
+        #ci-msg {
+            position: fixed;
+            inset: 0;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: clamp(36px, 10vw, 120px);
+            font-size: clamp(1.7rem, 4.8vw, 3.2rem);
+            font-weight: 800;
+            color: white;
+            text-shadow:
+                0 2px 32px rgba(0, 50, 160, 0.65),
+                0 0 80px rgba(0, 80, 220, 0.3);
+            line-height: 1.55;
+            white-space: pre-line;
+            letter-spacing: -0.01em;
+            opacity: 0;
+            transition: opacity 700ms ease;
+            pointer-events: none;
+        }
+        /* ── /Cloud intro ── */
+
+        /* ── Full-bleed image screens ── */
+        .screen.screen--img {
+            padding: 0;
+            place-items: stretch;
+        }
+
+        .fi-wrap {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .fi-wrap::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, transparent 25%, rgba(0, 0, 0, 0.32) 100%);
+            pointer-events: none;
+        }
+
+        /* Top-right floating card */
+        .fi-topright {
+            position: relative;
+            z-index: 2;
+            align-self: flex-start;
+            margin-left: auto;
+            margin-top: clamp(56px, 9vh, 110px);
+            margin-right: clamp(20px, 5vw, 56px);
+            max-width: min(370px, 46%);
+            padding: clamp(20px, 2.5vw, 30px) clamp(22px, 3vw, 36px);
+            background: rgba(8, 8, 24, 0.48);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 18px 0 18px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-right: none;
+            color: rgba(255, 255, 255, 0.92);
+            font-size: clamp(0.95rem, 1.7vw, 1.15rem);
             font-weight: 500;
+            line-height: 1.8;
         }
 
-        /* Responsive */
-        @media (max-width: 700px) {
-            #memories .memory-page {
-                flex-direction: column;
-                align-items: center;
-            }
+        .fi-topright strong {
+            display: block;
+            margin-top: 14px;
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            font-weight: 900;
+            color: white;
+            letter-spacing: -0.01em;
+        }
 
-            #memories .photo-container {
-                width: 180px;
-                height: 180px;
-            }
+        /* Centered confession card */
+        .fi-center {
+            position: relative;
+            z-index: 2;
+            margin: auto;
+            max-width: min(580px, 88%);
+            padding: clamp(28px, 4vw, 52px);
+            background: rgba(8, 8, 24, 0.52);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.9);
+            text-align: center;
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            font-weight: 500;
+            line-height: 1.8;
+        }
 
-            #memories .photo-card {
-                margin-bottom: 20px;
+        .fi-center strong {
+            display: block;
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            font-weight: 950;
+            color: white;
+            letter-spacing: -0.04em;
+            line-height: 1.05;
+            margin-bottom: 20px;
+        }
+
+        /* Bottom button bar */
+        .fi-foot {
+            position: relative;
+            z-index: 2;
+            margin-top: auto;
+            padding: clamp(20px, 5vh, 48px) clamp(24px, 5vw, 60px);
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .fi-foot.centered { justify-content: center; }
+
+        .fi-next {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 34px;
+            border: 2px solid rgba(255, 255, 255, 0.72);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.18);
+            color: white;
+            font-size: clamp(0.92rem, 1.8vw, 1.1rem);
+            font-weight: 850;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+            transition: background 220ms ease, transform 220ms ease;
+            font-family: inherit;
+        }
+
+        .fi-next:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 780px) {
+            .fi-topright {
+                max-width: 78%;
+                margin-right: 0;
+                border-radius: 18px 0 0 18px;
+            }
+            .fi-foot { justify-content: center; }
+        }
+
+        /* Top-left card (nembak) */
+        .fi-topleft {
+            position: relative;
+            z-index: 2;
+            align-self: flex-start;
+            margin-right: auto;
+            margin-top: clamp(48px, 7vh, 90px);
+            margin-left: clamp(20px, 5vw, 56px);
+            max-width: min(520px, 62%);
+            padding: clamp(20px, 2.5vw, 32px) clamp(24px, 3vw, 40px);
+            background: rgba(8, 8, 24, 0.52);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 0 18px 18px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-left: none;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: clamp(0.95rem, 1.75vw, 1.15rem);
+            font-weight: 500;
+            line-height: 1.85;
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+
+        /* Line-by-line animation */
+        @keyframes fi-line-in {
+            from { opacity: 0; transform: translateX(-18px); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
+
+        .fi-line {
+            display: block;
+            opacity: 0;
+        }
+
+        .fi-line.fi-title {
+            font-size: clamp(1.7rem, 4.5vw, 2.8rem);
+            font-weight: 950;
+            color: white;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 10px;
+        }
+
+        .fi-line.fi-gap { margin-top: 14px; }
+        .fi-line.fi-cta {
+            font-weight: 850;
+            font-size: clamp(1.05rem, 2vw, 1.35rem);
+            color: white;
+            margin-top: 14px;
+        }
+
+        /* Staggered delays — 1.5 s between each line */
+        .screen.active .fi-topleft .fi-line { animation: fi-line-in 550ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+        .screen.active .fi-topleft .fi-line:nth-child(1) { animation-delay: 0.5s; }
+        .screen.active .fi-topleft .fi-line:nth-child(2) { animation-delay: 2.0s; }
+        .screen.active .fi-topleft .fi-line:nth-child(3) { animation-delay: 3.5s; }
+        .screen.active .fi-topleft .fi-line:nth-child(4) { animation-delay: 5.0s; }
+        .screen.active .fi-topleft .fi-line:nth-child(5) { animation-delay: 6.5s; }
+        .screen.active .fi-topleft .fi-line:nth-child(6) { animation-delay: 8.0s; }
+        .screen.active .fi-topleft .fi-line:nth-child(7) { animation-delay: 10.0s; }
+        .screen.active .fi-topleft .fi-line:nth-child(8) { animation-delay: 12.0s; }
+
+        /* Nembak button appears after last line */
+        #nembak .fi-foot .fi-next { opacity: 0; }
+        #nembak.active .fi-foot .fi-next {
+            animation: fi-line-in 600ms cubic-bezier(0.22, 1, 0.36, 1) 13.5s both;
+        }
+
+        @media (max-width: 780px) {
+            .fi-topleft {
+                max-width: 86%;
+                margin-left: 0;
+                border-radius: 0 18px 18px 0;
             }
         }
 
-        @media (max-width: 480px) {
-            #opening h1 {
-                font-size: 2rem;
-            }
+        /* Bare (no box) top-right text — nyamperin */
+        .fi-bare-topright {
+            position: relative;
+            z-index: 2;
+            align-self: flex-start;
+            margin-left: auto;
+            margin-top: clamp(72px, 12vh, 150px);
+            margin-right: clamp(24px, 5vw, 60px);
+            max-width: min(540px, 60%);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 6px;
+            text-align: right;
+            color: white;
+            font-size: clamp(1.55rem, 3.3vw, 2.3rem);
+            font-weight: 750;
+            line-height: 1.6;
+            text-shadow:
+                0 2px 18px rgba(0, 0, 0, 0.75),
+                0 6px 50px rgba(0, 0, 0, 0.5);
+        }
 
-            #memories .photo-container {
-                width: 160px;
-                height: 160px;
-            }
+        @keyframes fi-line-right {
+            from { opacity: 0; transform: translateX(28px); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
 
-            #emotions .emotion-word {
-                font-size: 1.8rem;
-            }
+        /* Staggered: 1.5 s between each line */
+        #nyamperin.active .fi-bare-topright .fi-line {
+            animation: fi-line-right 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        #nyamperin.active .fi-bare-topright .fi-line:nth-child(1) { animation-delay: 0.5s; }
+        #nyamperin.active .fi-bare-topright .fi-line:nth-child(2) { animation-delay: 2.0s; }
+        #nyamperin.active .fi-bare-topright .fi-line:nth-child(3) { animation-delay: 4.0s; }
+        #nyamperin.active .fi-bare-topright .fi-line:nth-child(4) { animation-delay: 5.5s; }
 
-            #message .message-text {
-                font-size: 1.1rem;
-            }
+        /* Nyamperin button appears last */
+        #nyamperin .fi-foot .fi-next { opacity: 0; }
+        #nyamperin.active .fi-foot .fi-next {
+            animation: fi-line-right 650ms cubic-bezier(0.22, 1, 0.36, 1) 7.2s both;
+        }
 
-            #newyear .wish {
-                font-size: 1.2rem;
+        @media (max-width: 780px) {
+            .fi-bare-topright {
+                max-width: 84%;
+                margin-right: 0;
+                align-items: flex-end;
             }
+        }
+        /* ── /Full-bleed image screens ── */
 
-            #closing h1 {
-                font-size: 1.8rem;
+        /* ── Stats teaser screen ── */
+        .tsr-body {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .tsr-line {
+            display: block;
+            opacity: 0;
+        }
+
+        .tsr-big {
+            font-size: clamp(2.6rem, 8vw, 5.5rem);
+            font-weight: 950;
+            letter-spacing: -0.04em;
+            line-height: 0.95;
+            color: var(--ink);
+            margin-bottom: 12px;
+        }
+
+        .tsr-sub {
+            font-size: clamp(1.1rem, 2.6vw, 1.7rem);
+            font-weight: 600;
+            color: rgba(21, 21, 31, 0.68);
+            line-height: 1.5;
+        }
+
+        .tsr-gap { margin-top: 18px; }
+
+        /* Kicker animates with screen */
+        #stats-teaser.active .kicker {
+            animation: s-rise 450ms cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+        }
+
+        /* Lines animate in one by one */
+        #stats-teaser.active .tsr-line {
+            animation: s-rise 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        #stats-teaser.active .tsr-line:nth-child(1) { animation-delay: 0.5s; }
+        #stats-teaser.active .tsr-line:nth-child(2) { animation-delay: 1.5s; }
+        #stats-teaser.active .tsr-line:nth-child(3) { animation-delay: 2.5s; }
+        #stats-teaser.active .tsr-line:nth-child(4) { animation-delay: 3.8s; }
+        #stats-teaser.active .tsr-line:nth-child(5) { animation-delay: 4.8s; }
+        /* ── /Stats teaser screen ── */
+
+        /* ── Journey + Letter entrance animations ── */
+        /* Journey screen */
+        #journey .kicker,
+        #journey .actions { opacity: 0; }
+
+        #journey.active .kicker {
+            animation: s-rise 450ms cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+        }
+        #journey.active .tsr-line {
+            animation: s-rise 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        #journey.active .tsr-line:nth-child(1) { animation-delay: 0.5s; }
+        #journey.active .tsr-line:nth-child(2) { animation-delay: 1.8s; }
+        #journey.active .tsr-line:nth-child(3) { animation-delay: 3.1s; }
+        #journey.active .tsr-line:nth-child(4) { animation-delay: 4.8s; }
+        #journey.active .tsr-line:nth-child(5) { animation-delay: 6.1s; }
+        #journey.active .actions {
+            animation: s-rise 400ms cubic-bezier(0.22, 1, 0.36, 1) 7.5s both;
+        }
+
+        /* Letter screen */
+        #letter .kicker,
+        #letter h2,
+        #letter .soft-note,
+        #letter .actions { opacity: 0; }
+
+        #letter.active .kicker {
+            animation: s-rise 440ms cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+        }
+        #letter.active h2 {
+            animation: s-blur-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) 0.9s both;
+        }
+        #letter.active .soft-note {
+            animation: s-rise 500ms cubic-bezier(0.22, 1, 0.36, 1) 2.1s both;
+        }
+        #letter.active .actions {
+            animation: s-rise 400ms cubic-bezier(0.22, 1, 0.36, 1) 3.2s both;
+        }
+        /* ── /Journey + Letter entrance animations ── */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 1ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 1ms !important;
+                scroll-behavior: auto !important;
             }
         }
     </style>
 </head>
 <body>
-    <!-- Opening Screen -->
-    <div id="opening" class="screen active">
-        <h1>I made something for you.</h1>
-        <p class="subtext">Tap to continue</p>
+    <div id="ci-intro">
+        <div class="ci-play-phase" id="ci-play-phase">
+            <p class="ci-eyebrow">☁️ sebuah hadiah kecil untukmu</p>
+            <button id="ci-play-btn">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path d="M6.3 2.84A1.5 1.5 0 0 0 4 4.11v11.78a1.5 1.5 0 0 0 2.3 1.27l9.344-5.891a1.5 1.5 0 0 0 0-2.538L6.3 2.84Z"/>
+                </svg>
+                Play the song
+            </button>
+        </div>
+        <p id="ci-msg"></p>
     </div>
 
-    <!-- Memory Section -->
-    <div id="memories" class="screen">
-        <h2>Our moments together</h2>
-        <div class="carousel-wrapper">
-            <div class="carousel-container" id="carousel">
-                <!-- Memory pages will be generated by JavaScript -->
+    <main class="stage">
+        <div class="ticker" aria-hidden="true">
+            <span>MISKI WRAPPED - A SMALL YEAR-END STORY - MADE WITH A VERY NERVOUS HEART -</span>
+            <span>MISKI WRAPPED - A SMALL YEAR-END STORY - MADE WITH A VERY NERVOUS HEART -</span>
+        </div>
+
+        <div class="grain" aria-hidden="true"></div>
+        <div class="ribbons" aria-hidden="true">
+            <div class="ribbon one"></div>
+            <div class="ribbon two"></div>
+            <div class="ribbon three"></div>
+        </div>
+        <div class="floaters" aria-hidden="true">
+            <div class="floater">
+                <video autoplay muted loop playsinline>
+                    <source src="WhatsApp Video 2026-01-01 at 01.28.39.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div class="floater">
+                <video autoplay muted loop playsinline>
+                    <source src="WhatsApp Video 2026-01-01 at 01.28.41.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div class="floater">
+                <video autoplay muted loop playsinline>
+                    <source src="WhatsApp Video 2026-01-01 at 01.28.56.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div class="floater">
+                <video autoplay muted loop playsinline>
+                    <source src="WhatsApp Video 2026-01-01 at 01.28.57.mp4" type="video/mp4">
+                </video>
             </div>
         </div>
-        <p class="page-counter">Page <span id="page-num">1</span> of <span id="total-pages">4</span></p>
-        <div class="navigation" id="nav-dots"></div>
-        <button class="btn" id="next-page" style="margin-top: 20px;">Next</button>
-    </div>
 
-    <!-- Emotion Section -->
-    <div id="emotions" class="screen">
-        <h2>This year felt like</h2>
-        <div class="words-container">
-            <span class="emotion-word">Safe</span>
-            <span class="emotion-word">Happy</span>
-            <span class="emotion-word">Home</span>
-            <span class="emotion-word">Loved</span>
+        <section class="screen active" id="intro">
+            <div class="panel">
+                <p class="kicker">A private wrapped</p>
+                <h1>Miski Wrapped</h1>
+                <p class="copy big-copy">Before the year moves on, I made a tiny recap of a person who quietly became one of my favorite parts of it.</p>
+                <div class="actions">
+                    <button class="button" data-next="question">Start the story</button>
+                    <button class="button secondary" id="music-toggle">Play music</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="screen" id="question">
+            <div class="panel compact">
+                <div class="question-layout">
+                    <p class="question-number" id="question-number">Question 1 of 4</p>
+                    <h2 id="question-title">Loading question</h2>
+                    <p class="copy" id="question-subtitle">Choose the answer that feels closest.</p>
+                    <div class="choices" id="choices"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="screen" id="wrapped">
+            <div class="panel">
+                <p class="kicker">The results are in</p>
+                <h2>Your Miski Wrapped</h2>
+                <div class="wrapped-grid" id="wrapped-grid"></div>
+                <div class="actions">
+                    <button class="button" data-next="stats-teaser">Lihat statistiknya →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ───── SCREEN: Stats Teaser ───── -->
+        <section class="screen" id="stats-teaser">
+            <div class="panel">
+                <p class="kicker">Before we dive in...</p>
+                <div class="tsr-body">
+                    <span class="tsr-line tsr-big">Mis, are you curious?</span>
+                    <span class="tsr-line tsr-sub">About what we've been through</span>
+                    <span class="tsr-line tsr-sub">all this time?</span>
+                    <span class="tsr-line tsr-sub tsr-gap">Come on, let's take a look</span>
+                    <span class="tsr-line tsr-sub">together, shall we? 👀</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ───── SCREEN: Durasi ───── -->
+        <section class="screen" id="stats-durasi">
+            <div class="panel s-panel s-yellow">
+                <p class="kicker">⏳ Perjalanan Kalian</p>
+                <div class="s-hero">
+                    <span class="s-num" data-count="1049" data-display="1.049">1.049</span>
+                    <span class="s-unit">hari bersama</span>
+                </div>
+                <p class="s-sub">= 2 tahun 10 bulan</p>
+                <div class="s-pills">
+                    <div class="s-pill">
+                        <span class="s-pill-label">Mulai perjalanan</span>
+                        <span class="s-pill-val">19 Ags 2023</span>
+                    </div>
+                    <div class="s-pill p-green">
+                        <span class="s-pill-label">Hari aktif chat</span>
+                        <span class="s-pill-val">987 hari</span>
+                    </div>
+                    <div class="s-pill p-blue">
+                        <span class="s-pill-label">Tingkat kehadiran</span>
+                        <span class="s-pill-val">94%</span>
+                    </div>
+                </div>
+                <p class="s-caption">🔥 Dari 1.049 hari, cuma 62 yang dilewatkan. Hampir gak pernah sehari pun absen.</p>
+                <div class="actions">
+                    <button class="button" data-next="stats-pesan">Selanjutnya →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ───── SCREEN: Pesan ───── -->
+        <section class="screen" id="stats-pesan">
+            <div class="panel s-panel s-teal">
+                <p class="kicker">💬 Statistik Pesan</p>
+                <div class="s-hero">
+                    <span class="s-num" data-count="122083" data-display="122.083">122.083</span>
+                    <span class="s-unit">total pesan dalam ~3 tahun</span>
+                </div>
+                <div class="s-vs">
+                    <div class="s-vs-card">
+                        <span class="s-vs-name">Faiz</span>
+                        <span class="s-vs-num">63.011</span>
+                        <span class="s-vs-sub">51.6% dari total</span>
+                    </div>
+                    <span class="s-vs-sep">VS</span>
+                    <div class="s-vs-card">
+                        <span class="s-vs-name">Miski</span>
+                        <span class="s-vs-num">59.007</span>
+                        <span class="s-vs-sub">48.3% dari total</span>
+                    </div>
+                </div>
+                <div class="s-rows">
+                    <div class="s-row">
+                        <span class="s-row-cat">Mulai chat duluan</span>
+                        <span class="s-val vf">Faiz 497 hr</span>
+                        <span class="s-val vm">Miski 486 hr</span>
+                    </div>
+                    <div class="s-row">
+                        <span class="s-row-cat">Foto / video dikirim</span>
+                        <span class="s-val vf">5.576</span>
+                        <span class="s-val vm">6.591 🏆</span>
+                    </div>
+                    <div class="s-row">
+                        <span class="s-row-cat">Pesan dihapus 👀</span>
+                        <span class="s-val vf">253</span>
+                        <span class="s-val vm">87</span>
+                    </div>
+                </div>
+                <div class="actions">
+                    <button class="button" data-next="stats-romantis">Selanjutnya →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ───── SCREEN: Romantis ───── -->
+        <section class="screen" id="stats-romantis">
+            <div class="panel s-panel s-coral">
+                <p class="kicker">💕 Siapa yang lebih ekspresif?</p>
+                <h2 style="font-size: clamp(2.2rem, 5.5vw, 3.8rem); line-height: 1.05; position: relative; z-index: 1;">Bilang<br>&ldquo;sayang&rdquo;</h2>
+                <div class="s-vs">
+                    <div class="s-vs-card">
+                        <span class="s-vs-name">Faiz</span>
+                        <span class="s-vs-num">185</span>
+                        <span class="s-vs-sub">kali</span>
+                    </div>
+                    <span class="s-vs-sep">VS</span>
+                    <div class="s-vs-card winner">
+                        <span class="s-vs-name">Miski 🏆</span>
+                        <span class="s-vs-num">279</span>
+                        <span class="s-vs-sub">kali</span>
+                    </div>
+                </div>
+                <div class="s-rows">
+                    <div class="s-row">
+                        <span class="s-row-cat">Bilang &ldquo;love&rdquo;</span>
+                        <span class="s-val vf">Faiz 62 🏆</span>
+                        <span class="s-val vm">Miski 27</span>
+                    </div>
+                </div>
+                <p class="s-caption">Miski yang paling sering bilang "sayang" — dia yang lebih ekspresif dari kalian berdua. 🥺</p>
+                <div class="actions">
+                    <button class="button" data-next="stats-waktu">Selanjutnya →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ───── SCREEN: Waktu ───── -->
+        <section class="screen" id="stats-waktu">
+            <div class="panel s-panel s-night">
+                <p class="kicker">🌙 Waktu Favorit Kalian</p>
+                <div class="s-hero">
+                    <span class="s-num">00.00</span>
+                    <span class="s-unit">jam paling aktif — 8.853 pesan di satu jam itu</span>
+                </div>
+                <div class="s-pills">
+                    <div class="s-pill p-night">
+                        <span class="s-pill-label">🌃 Chat tengah malam (00–03)</span>
+                        <span class="s-pill-val">18.459 pesan</span>
+                    </div>
+                    <div class="s-pill p-night">
+                        <span class="s-pill-label">📅 Hari paling aktif</span>
+                        <span class="s-pill-val">Selasa — 18.636</span>
+                    </div>
+                    <div class="s-pill p-night">
+                        <span class="s-pill-label">📆 Bulan paling aktif</span>
+                        <span class="s-pill-val">Des 2025 — 6.309</span>
+                    </div>
+                </div>
+                <p class="s-caption">Kalian paling sering ngobrol tengah malam. Itu bukan kebiasaan teman biasa. 👀</p>
+                <div class="actions">
+                    <button class="button" data-next="stats-kata">Selanjutnya →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ───── SCREEN: Kata + Fakta ───── -->
+        <section class="screen" id="stats-kata">
+            <div class="panel s-panel s-lavender">
+                <p class="kicker">🗣️ Kata Favorit & Fakta Menarik</p>
+                <div class="s-words">
+                    <div class="s-word-person">
+                        <p class="s-word-who">Faiz paling sering bilang:</p>
+                        <div class="s-chips">
+                            <span class="s-chip">apa <span class="s-chip-n">1.653×</span></span>
+                            <span class="s-chip">klo <span class="s-chip-n">904×</span></span>
+                            <span class="s-chip star">bub <span class="s-chip-n">866×</span></span>
+                            <span class="s-chip">lagi <span class="s-chip-n">726×</span></span>
+                            <span class="s-chip">turu <span class="s-chip-n">707×</span></span>
+                            <span class="s-chip">iyaa <span class="s-chip-n">663×</span></span>
+                        </div>
+                    </div>
+                    <div class="s-word-person">
+                        <p class="s-word-who">Miski paling sering bilang:</p>
+                        <div class="s-chips">
+                            <span class="s-chip star">dik <span class="s-chip-n">2.075×</span></span>
+                            <span class="s-chip">apa <span class="s-chip-n">1.388×</span></span>
+                            <span class="s-chip">klo <span class="s-chip-n">1.287×</span></span>
+                            <span class="s-chip">udh <span class="s-chip-n">895×</span></span>
+                            <span class="s-chip">turu <span class="s-chip-n">669×</span></span>
+                            <span class="s-chip">mana <span class="s-chip-n">589×</span></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="s-facts">
+                    <div class="s-fact">🏆 Kata #1 Miski adalah <strong>"dik"</strong> — 2.075 kali. Lebih dari dua ribu kali manggil kamu.</div>
+                    <div class="s-fact">💤 <strong>"Turu"</strong> di top keduanya — saling suruh tidur tapi tetap chat sampai subuh.</div>
+                    <div class="s-fact">🗑️ Faiz hapus <strong>253 pesan</strong>, Miski cuma <strong>87</strong>. Ada yang banyak ditarik lagi? 😏</div>
+                    <div class="s-fact">💞 Hanya <strong>62 hari</strong> yang dilewatkan dari 1.049 — itu hampir <em>setiap hari</em>.</div>
+                </div>
+                <div class="actions">
+                    <button class="button" data-next="memory">Lanjut cerita →</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="screen" id="memory">
+            <div class="panel">
+                <p class="kicker">Top replayed moments</p>
+                <h2>Some memories do not need to be loud.</h2>
+                <div class="photo-strip">
+                    <div class="feature-photo">
+                        <img src="WhatsApp Image 2026-01-01 at 01.10.43.jpeg" alt="A favorite memory">
+                    </div>
+                    <div class="mini-stack">
+                        <img src="WhatsApp Image 2026-01-01 at 01.10.47.jpeg" alt="A small shared moment">
+                        <img src="WhatsApp Image 2026-01-01 at 01.10.51.jpeg" alt="Another small shared moment">
+                    </div>
+                </div>
+                <div class="actions">
+                    <button class="button" data-next="song">Next track</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="screen" id="song">
+            <div class="panel">
+                <p class="kicker">Most replayed feeling</p>
+                <div class="record">
+                    <div class="record-label">Soft moments with Miski</div>
+                </div>
+                <p class="copy big-copy">If this year had a song, the part I would replay is the part where you made ordinary days feel a little warmer.</p>
+                <div class="actions">
+                    <button class="button" data-next="journey">Open the note</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ───── SCREEN: Journey Recap ───── -->
+        <section class="screen" id="journey">
+            <div class="panel">
+                <p class="kicker">Sebelum melanjutkan...</p>
+                <div class="tsr-body">
+                    <span class="tsr-line tsr-big">That's a long journey,<br>right?</span>
+                    <span class="tsr-line tsr-sub">Tak terasa, perjalanan kita bersama</span>
+                    <span class="tsr-line tsr-sub">telah menciptakan angka-angka yang luar biasa.</span>
+                    <span class="tsr-line tsr-sub tsr-gap">987 hari aktif, 122.083 pesan...</span>
+                    <span class="tsr-line tsr-sub">and countless moments that made each day brighter.</span>
+                </div>
+                <div class="actions">
+                    <button class="button" data-next="letter">Keep going →</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="screen" id="letter">
+            <div class="panel">
+                <p class="kicker">A little honesty</p>
+                <h2>I did not plan to feel this much.</h2>
+                <p class="soft-note">
+                    But somewhere between the simple talks, the small laughs, and the moments that stayed in my head longer than I expected, you became someone I look for in a room and think about in quiet parts of the day.
+                </p>
+                <div class="actions">
+                    <button class="button" data-next="nyamperin">One last thing</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ───── SCREEN: Nyamperin ───── -->
+        <section class="screen screen--img" id="nyamperin">
+            <div class="fi-wrap" style="background-image: url('nyamperin.png');">
+                <div class="fi-bare-topright">
+                    <span class="fi-line">Dan pada akhirnya...</span>
+                    <span class="fi-line">Sampailah aku di titik ini...</span>
+                    <span class="fi-line fi-gap">Dengan keyakinan penuh,</span>
+                    <span class="fi-line">Aku menghampirimu miss..</span>
+                </div>
+                <div class="fi-foot">
+                    <button class="fi-next" data-next="nembak">Lanjut →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ───── SCREEN: Nembak ───── -->
+        <section class="screen screen--img" id="nembak">
+            <div class="fi-wrap" style="background-image: url('Nembak.png');">
+                <div class="fi-topleft">
+                    <span class="fi-line fi-title">I love youu, Miski.</span>
+                    <span class="fi-line">Bukan sekedar menjadi teman,</span>
+                    <span class="fi-line">tetapi menjadi pasangan.</span>
+                    <span class="fi-line">Setiap hari, aku selalu merindukanmu,</span>
+                    <span class="fi-line">menunggu chat atau telepon darimu,</span>
+                    <span class="fi-line">menunggu cerita darimu.</span>
+                    <span class="fi-line fi-gap">So it's not a normal thing right?</span>
+                    <span class="fi-line fi-cta">So would you be my girlfriend mis? 🌸</span>
+                </div>
+                <div class="fi-foot centered">
+                    <button class="fi-next" data-next="final">Jawab aku di WhatsApp →</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="screen" id="final">
+            <div class="panel">
+                <p class="kicker">The real reason I made this</p>
+                <div class="final-question">
+                    <h2>Miski, may I be someone special in your life?</h2>
+                    <p class="copy big-copy">No pressure, no loud promise. Just me, being honest, hoping this little website reaches you gently.</p>
+                </div>
+                <div class="actions">
+                    <a class="button whatsapp" id="whatsapp-link" href="#" target="_blank" rel="noopener">Answer me on WhatsApp</a>
+                    <button class="button secondary" id="replay">Replay</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="progress" aria-hidden="true">
+            <span id="progress-fill"></span>
         </div>
-        <button class="btn" id="emotions-continue" style="margin-top: 50px; opacity: 0;">Continue</button>
-    </div>
+    </main>
 
-    <!-- Message Section -->
-    <div id="message" class="screen">
-        <h2>From me to you</h2>
-        <p class="message-text">
-            <span id="typed-text"></span><span class="cursor"></span>
-        </p>
-        <button class="btn" id="message-continue" style="margin-top: 40px; opacity: 0;">Continue</button>
-    </div>
-
-    <!-- New Year Section -->
-    <div id="newyear" class="screen">
-        <h2>For the year ahead</h2>
-        <div class="wishes-container">
-            <p class="wish">More laughter together</p>
-            <p class="wish">New adventures to share</p>
-            <p class="wish">Quiet moments of peace</p>
-            <p class="wish">A love that keeps growing</p>
-        </div>
-        <button class="btn" id="newyear-continue" style="margin-top: 50px; opacity: 0;">Continue</button>
-    </div>
-
-    <!-- Closing Section -->
-    <div id="closing" class="screen">
-        <h1>Thank you for being here.</h1>
-        <p class="subtext">Happy New Year 2026</p>
-        <button class="btn" id="replay">Replay</button>
-    </div>
-
-    <!-- Background decoration -->
-    <div class="bg-decoration" id="bg-decoration"></div>
-
-    <!-- Background Music -->
-    <audio id="bg-music" loop>
-        <source src="Yiruma, (이루마) - River Flows in You.mp3" type="audio/mpeg">
-    </audio>
-
-    <!-- Confetti container -->
-    <div id="confetti-container"></div>
+    <audio id="bg-music" loop></audio>
 
     <script>
-        // State
-        let currentScreen = 'opening';
-        let currentMemory = 0;
-        let autoSlideInterval = null;
-
-        // Memory data - 12 photos + 6 videos (6 pages total: 4 photo pages + 2 video pages)
-        const memories = [
-            { img: "WhatsApp Image 2026-01-01 at 01.10.41.jpeg", caption: "The day that started it all...", type: "image" },
-            { img: "WhatsApp Image 2026-01-01 at 01.10.42.jpeg", caption: "That smile I always look for...", type: "image" },
-            { img: "WhatsApp Image 2026-01-01 at 01.10.43.jpeg", caption: "A moment worth keeping...", type: "image" },
-            { img: "WhatsApp Image 2026-01-01 at 01.10.43 (1).jpeg", caption: "When everything felt right...", type: "image" },
-            { img: "WhatsApp Image 2026-01-01 at 01.10.45.jpeg", caption: "Our little adventure...", type: "image" },
-            { img: "WhatsApp Image 2026-01-01 at 01.10.45 (1).jpeg", caption: "A day to remember...", type: "image" },
-            { img: "WhatsApp Image 2026-01-01 at 01.10.46.jpeg", caption: "The warmth of your presence...", type: "image" },
-            { img: "WhatsApp Image 2026-01-01 at 01.10.47.jpeg", caption: "Laughter that fills my heart...", type: "image" },
-            { img: "WhatsApp Image 2026-01-01 at 01.10.48.jpeg", caption: "Late night conversations...", type: "image" },
-            { img: "WhatsApp Image 2026-01-01 at 01.10.49.jpeg", caption: "Our secret moments...", type: "image" },
-            { img: "WhatsApp Image 2026-01-01 at 01.10.50.jpeg", caption: "The comfort of being together...", type: "image" },
-            { img: "WhatsApp Image 2026-01-01 at 01.10.50 (1).jpeg", caption: "And every memory we made...", type: "image" },
-            // Page 5 - Videos
-            { img: "WhatsApp Video 2026-01-01 at 01.28.39.mp4", caption: "Moments in motion...", type: "video" },
-            { img: "WhatsApp Video 2026-01-01 at 01.28.41.mp4", caption: "Captured joy...", type: "video" },
-            { img: "WhatsApp Video 2026-01-01 at 01.28.56.mp4", caption: "Living memories...", type: "video" },
-            // Page 6 - Videos
-            { img: "WhatsApp Video 2026-01-01 at 01.28.57.mp4", caption: "Time with you...", type: "video" },
-            { img: "WhatsApp Video 2026-01-01 at 01.28.58.mp4", caption: "Our story continues...", type: "video" },
-            { img: "", caption: "", type: "empty" } // Empty slot for symmetry
-        ];
-
-        const photosPerPage = 3;
-
-        // Message to type
-        const messageText = "Thank you for being part of my year. For every conversation, every laugh, and every moment we shared. You always had a way of making my days feel a little brighter. I'm grateful for you—just as you are, with all your perfect imperfections. Here's to keeping each other close and making more beautiful memories together.";
-
-        // DOM Elements
-        const screens = {
-            opening: document.getElementById('opening'),
-            memories: document.getElementById('memories'),
-            emotions: document.getElementById('emotions'),
-            message: document.getElementById('message'),
-            newyear: document.getElementById('newyear'),
-            closing: document.getElementById('closing')
+        const CONFIG = {
+            whatsappNumber: "6281276017979",
+            musicFile: "yung kai - blue (official music video).mp3",
+            notificationWebhookUrl: "",
+            notificationMode: "no-cors",
+            questions: [
+                {
+                    title: "Which little thing feels most like Miski?",
+                    subtitle: "Pick the one that sounds the most her.",
+                    choices: ["A soft laugh", "A calm voice note", "A sudden funny story", "A look that stays"]
+                },
+                {
+                    title: "What color should this memory feel like?",
+                    subtitle: "This will shape the wrapped result.",
+                    choices: ["Warm yellow", "Sky blue", "Fresh green", "Soft lavender"]
+                },
+                {
+                    title: "A perfect day with Miski would include...",
+                    subtitle: "No overthinking. Just the first one that feels right.",
+                    choices: ["A long walk", "Food and random talks", "A quiet sunset", "A small adventure"]
+                },
+                {
+                    title: "What feeling did she bring into the year?",
+                    subtitle: "The wrapped needs one final answer.",
+                    choices: ["Peace", "Joy", "Courage", "Home"]
+                }
+            ]
         };
 
-        // Transition between screens
-        function goToScreen(screenName) {
-            const current = screens[currentScreen];
-            const next = screens[screenName];
+        const screenOrder = ["intro", "question", "wrapped", "stats-teaser", "stats-durasi", "stats-pesan", "stats-romantis", "stats-waktu", "stats-kata", "memory", "song", "journey", "letter", "nyamperin", "nembak", "final"];
+        const answers = [];
+        let activeScreen = "intro";
+        let questionIndex = 0;
+        let finalNotified = false;
 
-            current.classList.add('fade-out');
-            
-            setTimeout(() => {
-                current.classList.remove('active', 'fade-out');
-                next.classList.add('active');
-                currentScreen = screenName;
-
-                // Trigger screen-specific animations
-                if (screenName === 'memories') {
-                    initMemories();
-                } else if (screenName === 'emotions') {
-                    animateEmotions();
-                } else if (screenName === 'message') {
-                    typeMessage();
-                } else if (screenName === 'newyear') {
-                    animateWishes();
-                    createConfetti();
-                }
-            }, 400);
-        }
-
-        // Initialize memory carousel with pages of 3 photos
-        function initMemories() {
-            const carousel = document.getElementById('carousel');
-            const navDots = document.getElementById('nav-dots');
-            const totalPages = Math.ceil(memories.length / photosPerPage);
-            
-            // Update page counter
-            document.getElementById('total-pages').textContent = totalPages;
-            document.getElementById('page-num').textContent = '1';
-            
-            // Clear previous content
-            carousel.innerHTML = '';
-            navDots.innerHTML = '';
-            
-            // Create pages with 3 photos each
-            for (let page = 0; page < totalPages; page++) {
-                const pageDiv = document.createElement('div');
-                pageDiv.className = 'memory-page';
-                
-                for (let i = 0; i < photosPerPage; i++) {
-                    const memoryIndex = page * photosPerPage + i;
-                    if (memoryIndex < memories.length && memories[memoryIndex].type !== 'empty') {
-                        const memory = memories[memoryIndex];
-                        const card = document.createElement('div');
-                        card.className = 'photo-card';
-                        
-                        let mediaElement = '';
-                        if (memory.type === 'video') {
-                            mediaElement = `<video src="${memory.img}" muted loop autoplay playsinline></video>`;
-                        } else {
-                            mediaElement = `<img src="${memory.img}" alt="Memory ${memoryIndex + 1}">`;
-                        }
-                        
-                        card.innerHTML = `
-                            <div class="photo-container">
-                                ${mediaElement}
-                            </div>
-                            <p class="caption">${memory.caption}</p>
-                        `;
-                        pageDiv.appendChild(card);
-                    }
-                }
-                
-                carousel.appendChild(pageDiv);
-                
-                // Create navigation dot
-                const dot = document.createElement('div');
-                dot.className = 'nav-dot' + (page === 0 ? ' active' : '');
-                dot.addEventListener('click', () => goToPage(page));
-                navDots.appendChild(dot);
-            }
-            
-            currentMemory = 0;
-            // Show first page photos one by one after screen transition
-            setTimeout(() => {
-                showPhotosOneByOne(0);
-            }, 600);
-        }
-
-        // Show photos one by one with smooth animation
-        function showPhotosOneByOne(pageIndex) {
-            const pages = document.querySelectorAll('.memory-page');
-            if (pageIndex < pages.length) {
-                const cards = pages[pageIndex].querySelectorAll('.photo-card');
-                cards.forEach((card, index) => {
-                    setTimeout(() => {
-                        card.classList.add('show');
-                    }, index * 800); // 800ms delay between each photo
+        const screens = Object.fromEntries(screenOrder.map((id) => [id, document.getElementById(id)]));
+        const progressFill = document.getElementById("progress-fill");
+        const music = document.getElementById("bg-music");
+        const musicToggle = document.getElementById("music-toggle");
+        const whatsappLink = document.getElementById("whatsapp-link");
+        // Load as blob URL so download managers can't intercept
+        (function () {
+            fetch(encodeURI(CONFIG.musicFile))
+                .then(function (r) { return r.blob(); })
+                .then(function (blob) {
+                    music.src = URL.createObjectURL(blob);
+                    music.load();
+                })
+                .catch(function () {
+                    music.src = encodeURI(CONFIG.musicFile);
+                    music.load();
                 });
+        })();
+
+        function showScreen(id) {
+            const prevId = activeScreen;
+            screens[prevId].classList.remove("active");
+            screens[prevId].classList.add("is-leaving");
+            setTimeout(() => screens[prevId].classList.remove("is-leaving"), 400);
+
+            screens[id].classList.add("active");
+            activeScreen = id;
+            updateProgress();
+
+            if (id === "wrapped") {
+                renderWrapped();
+            }
+
+            if (id.startsWith("stats-")) {
+                animateStatNum(screens[id]);
+            }
+
+            if (id === "stats-teaser") {
+                setTimeout(function () {
+                    if (activeScreen === "stats-teaser") showScreen("stats-durasi");
+                }, 6500);
+            }
+
+            if (id === "final" && !finalNotified) {
+                finalNotified = true;
+                notifyOwner("final_reached");
             }
         }
 
-        // Navigate to specific page
-        function goToPage(pageIndex) {
-            const totalPages = Math.ceil(memories.length / photosPerPage);
-            currentMemory = pageIndex;
-            const carousel = document.getElementById('carousel');
-            carousel.style.transform = `translateX(-${pageIndex * 100}%)`;
-            
-            // Update page counter
-            document.getElementById('page-num').textContent = pageIndex + 1;
-            
-            // Update dots
-            document.querySelectorAll('.nav-dot').forEach((dot, i) => {
-                dot.classList.toggle('active', i === pageIndex);
+        function animateStatNum(screenEl) {
+            const numEl = screenEl.querySelector(".s-num[data-count]");
+            if (!numEl) return;
+            const target = parseInt(numEl.dataset.count, 10);
+            const display = numEl.dataset.display;
+            numEl.textContent = "0";
+            setTimeout(function () {
+                const start = performance.now();
+                const dur = 920;
+                (function tick(now) {
+                    const p = Math.min((now - start) / dur, 1);
+                    const eased = 1 - Math.pow(1 - p, 3);
+                    numEl.textContent = Math.round(eased * target).toLocaleString("id-ID");
+                    if (p < 1) requestAnimationFrame(tick);
+                    else numEl.textContent = display;
+                })(performance.now());
+            }, 360);
+        }
+
+        function updateProgress() {
+            const screenPosition = screenOrder.indexOf(activeScreen);
+            const questionProgress = activeScreen === "question"
+                ? questionIndex / CONFIG.questions.length
+                : 0;
+            const percent = ((screenPosition + questionProgress) / (screenOrder.length - 1)) * 100;
+            progressFill.style.width = `${Math.min(100, Math.max(5, percent))}%`;
+        }
+
+        function renderQuestion() {
+            const question = CONFIG.questions[questionIndex];
+            document.getElementById("question-number").textContent = `Question ${questionIndex + 1} of ${CONFIG.questions.length}`;
+            document.getElementById("question-title").textContent = question.title;
+            document.getElementById("question-subtitle").textContent = question.subtitle;
+
+            const choices = document.getElementById("choices");
+            choices.innerHTML = "";
+            question.choices.forEach((choice) => {
+                const button = document.createElement("button");
+                button.className = "choice";
+                button.type = "button";
+                button.textContent = choice;
+                button.addEventListener("click", () => chooseAnswer(choice));
+                choices.appendChild(button);
             });
-            
-            // Show photos one by one for new page
-            setTimeout(() => {
-                showPhotosOneByOne(pageIndex);
-            }, 400);
+
+            updateProgress();
         }
 
-        function stopAutoSlide() {
-            if (autoSlideInterval) {
-                clearInterval(autoSlideInterval);
-                autoSlideInterval = null;
+        function chooseAnswer(choice) {
+            answers[questionIndex] = choice;
+            questionIndex += 1;
+
+            if (questionIndex < CONFIG.questions.length) {
+                renderQuestion();
+                return;
             }
+
+            showScreen("wrapped");
         }
 
-        // Opening screen click
-        screens.opening.addEventListener('click', () => {
-            // Start music on first interaction from 25 seconds
-            const music = document.getElementById('bg-music');
-            if (music.paused) {
-                music.currentTime = 25; // Start from 25 seconds
-                music.play().catch(e => console.log('Music play failed:', e));
-            }
-            goToScreen('memories');
-        });
-
-        // Next page button for memories
-        document.getElementById('next-page').addEventListener('click', () => {
-            const totalPages = Math.ceil(memories.length / photosPerPage);
-            if (currentMemory < totalPages - 1) {
-                goToPage(currentMemory + 1);
-            } else {
-                goToScreen('emotions');
-            }
-        });
-
-        // Emotion words animation
-        function animateEmotions() {
-            const words = document.querySelectorAll('.emotion-word');
-            words.forEach((word, index) => {
-                setTimeout(() => {
-                    word.classList.add('visible');
-                }, index * 600);
-            });
-
-            // Show continue button after all words
-            setTimeout(() => {
-                document.getElementById('emotions-continue').style.opacity = '1';
-            }, words.length * 600 + 500);
-        }
-
-        document.getElementById('emotions-continue').addEventListener('click', () => {
-            goToScreen('message');
-        });
-
-        // Typing animation
-        function typeMessage() {
-            const typedElement = document.getElementById('typed-text');
-            let index = 0;
-            typedElement.textContent = '';
-
-            const typeInterval = setInterval(() => {
-                if (index < messageText.length) {
-                    typedElement.textContent += messageText[index];
-                    index++;
-                } else {
-                    clearInterval(typeInterval);
-                    document.getElementById('message-continue').style.opacity = '1';
+        function renderWrapped() {
+            const fallback = ["A soft laugh", "Warm yellow", "Food and random talks", "Home"];
+            const selected = fallback.map((value, index) => answers[index] || value);
+            const cards = [
+                {
+                    label: "Top Miski detail",
+                    value: selected[0]
+                },
+                {
+                    label: "Color of the year",
+                    value: selected[1]
+                },
+                {
+                    label: "Most replayed feeling",
+                    value: selected[3]
                 }
-            }, 40);
+            ];
+
+            const grid = document.getElementById("wrapped-grid");
+            grid.innerHTML = cards.map((card) => `
+                <article class="stat-card">
+                    <p class="stat-label">${card.label}</p>
+                    <p class="stat-value">${card.value}</p>
+                </article>
+            `).join("");
         }
 
-        document.getElementById('message-continue').addEventListener('click', () => {
-            goToScreen('newyear');
-        });
+        function buildWhatsappLink() {
+            const message = [
+                "I finished your Miski Wrapped.",
+                "And about your last question...",
+                ""
+            ].join("\n");
+            whatsappLink.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+        }
 
-        // Wishes animation
-        function animateWishes() {
-            const wishes = document.querySelectorAll('.wish');
-            wishes.forEach((wish, index) => {
-                setTimeout(() => {
-                    wish.classList.add('visible');
-                }, index * 800);
+        function notifyOwner(eventName) {
+            if (!CONFIG.notificationWebhookUrl) {
+                return;
+            }
+
+            const payload = {
+                event: eventName,
+                finishedAt: new Date().toISOString(),
+                answers,
+                userAgent: navigator.userAgent
+            };
+
+            fetch(CONFIG.notificationWebhookUrl, {
+                method: "POST",
+                mode: CONFIG.notificationMode,
+                headers: CONFIG.notificationMode === "no-cors" ? undefined : { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            }).catch(() => {});
+        }
+
+        document.querySelectorAll("[data-next]").forEach((button) => {
+            button.addEventListener("click", () => {
+                const target = button.dataset.next;
+
+                if (target === "question") {
+                    renderQuestion();
+                }
+
+                showScreen(target);
             });
-
-            // Show continue button
-            setTimeout(() => {
-                document.getElementById('newyear-continue').style.opacity = '1';
-            }, wishes.length * 800 + 500);
-        }
-
-        document.getElementById('newyear-continue').addEventListener('click', () => {
-            goToScreen('closing');
         });
 
-        // Confetti
-        function createConfetti() {
-            const container = document.getElementById('confetti-container');
-            const colors = ['#ff6b6b', '#ffd93d', '#6bcb77', '#4d96ff', '#f8f8f8'];
-            
-            for (let i = 0; i < 50; i++) {
-                setTimeout(() => {
-                    const confetti = document.createElement('div');
-                    confetti.className = 'confetti';
-                    confetti.style.left = Math.random() * 100 + 'vw';
-                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
-                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
-                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
-                    container.appendChild(confetti);
-                    
-                    setTimeout(() => confetti.classList.add('active'), 10);
-                    
-                    // Clean up
-                    setTimeout(() => confetti.remove(), 5000);
-                }, i * 100);
+        musicToggle.addEventListener("click", () => {
+            if (music.paused) {
+                music.currentTime = 0;
+                music.play().then(() => {
+                    musicToggle.textContent = "Pause music";
+                }).catch((err) => {
+                    music.load();
+                    music.play().then(() => {
+                        musicToggle.textContent = "Pause music";
+                    }).catch(() => {
+                        musicToggle.textContent = "Music blocked";
+                    });
+                });
+                return;
             }
-        }
 
-        // Replay
-        document.getElementById('replay').addEventListener('click', () => {
-            // Reset state
-            currentMemory = 0;
-            stopAutoSlide();
-            document.getElementById('typed-text').textContent = '';
-            
-            // Reset carousel position
-            const carousel = document.getElementById('carousel');
-            if (carousel) carousel.style.transform = 'translateX(0)';
-            document.getElementById('page-num').textContent = '1';
-            
-            // Reset dots
-            document.querySelectorAll('.nav-dot').forEach((dot, i) => {
-                dot.classList.toggle('active', i === 0);
+            music.pause();
+            musicToggle.textContent = "Play music";
+        });
+
+        whatsappLink.addEventListener("click", () => notifyOwner("whatsapp_clicked"));
+
+        document.getElementById("replay").addEventListener("click", () => {
+            questionIndex = 0;
+            answers.length = 0;
+            finalNotified = false;
+            showScreen("intro");
+        });
+
+        function runIntro() {
+            const intro = document.getElementById("ci-intro");
+            const playPhase = document.getElementById("ci-play-phase");
+            const playBtn = document.getElementById("ci-play-btn");
+            const msgEl = document.getElementById("ci-msg");
+            if (!intro || !playBtn) return;
+
+            const wait = ms => new Promise(res => setTimeout(res, ms));
+
+            const slides = [
+                "Haii miskii,\nselamat datang di acara 1/5 🎉",
+                "Sorry, make you wait\nfor this long 🥺",
+                "Sebelum tidur,\ni wanna say something to you..",
+                "Semoga kamu\nmenyukainya 🌸"
+            ];
+
+            playBtn.addEventListener("click", async function () {
+                // Start music
+                try {
+                    await music.play();
+                    musicToggle.textContent = "Pause music";
+                } catch (e) {}
+
+                // Fade out play button
+                playPhase.classList.add("hidden");
+                await wait(650);
+
+                // Show messages one by one
+                for (const text of slides) {
+                    msgEl.textContent = text;
+                    msgEl.style.opacity = "1";
+                    await wait(3000);
+                    msgEl.style.opacity = "0";
+                    await wait(700);
+                }
+
+                // Dissolve entire intro → main content
+                await wait(200);
+                intro.classList.add("fade-out");
+                await wait(1400);
+                intro.remove();
             });
-            
-            // Reset animations
-            document.querySelectorAll('.emotion-word').forEach(w => w.classList.remove('visible'));
-            document.querySelectorAll('.wish').forEach(w => w.classList.remove('visible'));
-            document.getElementById('emotions-continue').style.opacity = '0';
-            document.getElementById('message-continue').style.opacity = '0';
-            document.getElementById('newyear-continue').style.opacity = '0';
-
-            goToScreen('opening');
-        });
-
-        // Create romantic background
-        function createBackground() {
-            const bg = document.getElementById('bg-decoration');
-            
-            // Create stars
-            for (let i = 0; i < 50; i++) {
-                const star = document.createElement('div');
-                star.className = 'star';
-                star.style.left = Math.random() * 100 + '%';
-                star.style.top = Math.random() * 100 + '%';
-                star.style.animationDelay = Math.random() * 3 + 's';
-                star.style.animationDuration = (Math.random() * 2 + 2) + 's';
-                bg.appendChild(star);
-            }
-            
-            // Create floating hearts
-            const hearts = ['💕', '✨', '💫', '🤍'];
-            for (let i = 0; i < 15; i++) {
-                const heart = document.createElement('div');
-                heart.className = 'floating-heart';
-                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
-                heart.style.left = Math.random() * 100 + '%';
-                heart.style.animationDelay = Math.random() * 15 + 's';
-                heart.style.animationDuration = (Math.random() * 10 + 15) + 's';
-                bg.appendChild(heart);
-            }
-            
-            // Create glow orbs
-            const colors = ['rgba(255, 105, 180, 0.3)', 'rgba(255, 182, 193, 0.3)', 'rgba(147, 112, 219, 0.3)'];
-            for (let i = 0; i < 3; i++) {
-                const orb = document.createElement('div');
-                orb.className = 'glow-orb';
-                orb.style.width = (Math.random() * 200 + 100) + 'px';
-                orb.style.height = orb.style.width;
-                orb.style.left = Math.random() * 80 + '%';
-                orb.style.top = Math.random() * 80 + '%';
-                orb.style.background = colors[i];
-                orb.style.animationDelay = Math.random() * 5 + 's';
-                bg.appendChild(orb);
-            }
         }
 
-        // Initialize background on load
-        createBackground();
+        runIntro();
+        buildWhatsappLink();
+        updateProgress();
     </script>
 </body>
 </html>
