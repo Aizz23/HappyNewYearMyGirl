@@ -547,19 +547,26 @@
             }
 
             .screen {
-                padding: 18px;
+                padding: 12px;
             }
 
             .panel {
-                min-height: calc(100vh - 36px);
-                padding: 28px;
-                border-radius: 22px;
+                min-height: calc(100vh - 24px);
+                padding: 22px 20px;
+                gap: 16px;
+                border-radius: 20px;
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+                align-content: start;
             }
 
             .panel::before {
-                inset: 12px;
-                border-radius: 16px;
+                inset: 10px;
+                border-radius: 14px;
             }
+
+            h1 { font-size: clamp(2.8rem, 13vw, 5rem); }
+            h2 { font-size: clamp(2rem, 9vw, 3.8rem); }
 
             .choices,
             .wrapped-grid,
@@ -568,15 +575,24 @@
             }
 
             .choice {
-                min-height: 74px;
+                min-height: 62px;
+                font-size: 0.95rem;
+            }
+
+            .stat-card {
+                min-height: 130px;
+            }
+
+            .stat-value {
+                font-size: clamp(1.4rem, 6vw, 2.2rem);
             }
 
             .feature-photo {
-                min-height: 250px;
+                min-height: 220px;
             }
 
             .mini-stack {
-                min-height: 180px;
+                min-height: 160px;
                 grid-template-columns: 1fr 1fr;
                 grid-template-rows: 1fr;
             }
@@ -860,11 +876,23 @@
         }
 
         @media (max-width: 780px) {
-            .s-num { font-size: clamp(3.8rem, 23vw, 9rem); }
+            .s-num { font-size: clamp(3.4rem, 20vw, 7rem); }
+            .s-unit { font-size: clamp(0.85rem, 3.5vw, 1.1rem); margin-top: 6px; }
+            .s-sub { font-size: clamp(0.9rem, 3.5vw, 1.2rem); }
             .s-facts { grid-template-columns: 1fr; }
-            .s-vs { gap: 8px; }
-            .s-vs-card { padding: 14px 10px; }
-            .s-vs-num { font-size: clamp(2rem, 9vw, 4rem); }
+            .s-vs { gap: 8px; grid-template-columns: 1fr 20px 1fr; }
+            .s-vs-card { padding: 12px 8px; }
+            .s-vs-num { font-size: clamp(1.8rem, 8vw, 3.2rem); }
+            .s-vs-name { font-size: 0.62rem; }
+            .s-vs-sub { font-size: 0.72rem; }
+            .s-pills { gap: 8px; }
+            .s-pill { padding: 10px 14px; }
+            .s-pill-val { font-size: clamp(0.92rem, 3.5vw, 1.2rem); }
+            .s-row { font-size: 0.75rem; gap: 6px; }
+            .s-val { min-width: 62px; padding: 3px 8px; font-size: 0.74rem; }
+            .s-caption { font-size: clamp(0.85rem, 3.5vw, 1rem); }
+            .s-chip { font-size: clamp(0.82rem, 3vw, 0.92rem); padding: 6px 10px; }
+            .s-fact { font-size: clamp(0.78rem, 3vw, 0.88rem); padding: 12px 14px; }
         }
 
         /* ── Stats entry animations ── */
@@ -1180,11 +1208,13 @@
 
         @media (max-width: 780px) {
             .fi-topright {
-                max-width: 78%;
+                max-width: 82%;
                 margin-right: 0;
                 border-radius: 18px 0 0 18px;
             }
             .fi-foot { justify-content: center; }
+            .fi-next { padding: 12px 24px; font-size: 0.88rem; }
+            .fi-wrap::after { background: radial-gradient(ellipse at center, transparent 20%, rgba(0,0,0,0.4) 100%); }
         }
 
         /* Top-left card (nembak) */
@@ -1259,10 +1289,15 @@
 
         @media (max-width: 780px) {
             .fi-topleft {
-                max-width: 86%;
+                max-width: 90%;
                 margin-left: 0;
+                margin-top: clamp(36px, 6vh, 60px);
                 border-radius: 0 18px 18px 0;
+                font-size: clamp(0.85rem, 3.5vw, 1rem);
+                padding: 14px 16px;
             }
+            .fi-line.fi-title { font-size: clamp(1.4rem, 7vw, 2rem); }
+            .fi-line.fi-cta { font-size: clamp(0.9rem, 4vw, 1.1rem); }
         }
 
         /* Bare (no box) top-right text — nyamperin */
@@ -1310,8 +1345,10 @@
 
         @media (max-width: 780px) {
             .fi-bare-topright {
-                max-width: 84%;
+                max-width: 88%;
                 margin-right: 0;
+                margin-top: clamp(40px, 8vh, 80px);
+                font-size: clamp(1.2rem, 5.5vw, 1.6rem);
                 align-items: flex-end;
             }
         }
